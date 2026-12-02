@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rozerin — specialty coffee shop в Краснодаре | Интерактивное меню и конструктор кофе</title>
+<meta name="description" content="Rozerin — кофейня в Краснодаре. Интерактивное меню, история кофе, выбор зёрен и конструктор собственного напитка. ул. Имени Ивана Беличенко, 92, корп. 2.">
+<meta name="theme-color" content="#2B211D">
+<meta property="og:title" content="Rozerin — specialty coffee shop в Краснодаре">
+<meta property="og:description" content="Интерактивное меню, история кофе, карта регионов и конструктор напитка. Демонстрационный дизайн-проект.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="img/hero.jpg">
+<meta property="og:image:alt" content="Вечерний фасад кофейни Rozerin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23EFDFC8'/%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%23A96B50' stroke-width='2' stroke-dasharray='3 4'/%3E%3Ctext x='32' y='43' font-size='26' text-anchor='middle' fill='%23A96B50' font-family='Georgia,serif'%3ER%C3%93%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: {
+      espresso:'#2B211D', cocoa:'#3B2C23', terra:'#A96B50', terrad:'#8F5741',
+      cream:'#EFE6D8', milk:'#E9DFD0', latte:'#CBB59B', amber:'#A77955',
+      caramellt:'#C99A6C', rose:'#D8A8B4', pistachio:'#9BA47F',
+      cupred:'#8F5741', graphite:'#292725'
+    },
+    fontFamily: {
+      display:['Prata','serif'], body:['Manrope','sans-serif'], hand:['Caveat','cursive']
+    }
+  }}
+}
+</script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+  :root{
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='.5'/%3E%3C/svg%3E");
+    --wood:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.14' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23w)' opacity='.38'/%3E%3C/svg%3E");
+  }
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  ::selection{background:#A96B50;color:#E9DFD0}
+  body{background:#E9DFD0}
+  *{scrollbar-width:thin;scrollbar-color:#A96B50 #E6DAC4}
+  ::-webkit-scrollbar{width:11px;height:8px}
+  ::-webkit-scrollbar-track{background:#E6DAC4}
+  ::-webkit-scrollbar-thumb{background:#A96B50;border-radius:99px;border:3px solid #E6DAC4}
+  ::-webkit-scrollbar-thumb:hover{background:#8F5741}
+  .soft-bar{scrollbar-width:thin;scrollbar-color:#CBB59B transparent}
+  .soft-bar::-webkit-scrollbar{width:7px;height:6px}
+  .soft-bar::-webkit-scrollbar-track{background:rgba(43,33,29,.08);border-radius:99px}
+  .soft-bar::-webkit-scrollbar-thumb{background:#CBB59B;border:0;border-radius:99px}
+  .soft-bar::-webkit-scrollbar-thumb:hover{background:#A77955}
+  .tex-paper{background-color:#E6DAC4;background-image:var(--grain),radial-gradient(90% 60% at 12% 0%,rgba(255,250,240,.75),transparent 60%),radial-gradient(80% 60% at 88% 100%,rgba(167,121,85,.16),transparent 65%);background-blend-mode:soft-light,normal,normal}
+  .tex-cream{background-color:#F1E9DA;background-image:var(--grain),radial-gradient(85% 55% at 15% 0%,rgba(255,255,255,.65),transparent 60%),radial-gradient(70% 55% at 85% 100%,rgba(203,181,155,.25),transparent 65%);background-blend-mode:soft-light,normal,normal}
+  .tex-wood{background-color:#33261D;background-image:var(--wood),radial-gradient(120% 90% at 8% 0%,rgba(167,121,85,.30),transparent 55%),radial-gradient(90% 80% at 92% 100%,rgba(0,0,0,.45),transparent 60%),linear-gradient(180deg,#3B2C23,#2B211D);background-blend-mode:overlay,normal,normal,normal}
+  .tex-linen{background-color:#E4D8C2;background-image:var(--grain),radial-gradient(80% 55% at 20% 5%,rgba(255,252,245,.7),transparent 60%),radial-gradient(75% 55% at 80% 95%,rgba(169,107,80,.14),transparent 65%);background-blend-mode:soft-light,normal,normal}
+  .tex-plaster{background-color:#E2D5BF;background-image:var(--grain),radial-gradient(70% 50% at 18% 12%,rgba(255,250,240,.8),transparent 60%),radial-gradient(60% 50% at 82% 88%,rgba(167,121,85,.20),transparent 60%),radial-gradient(45% 40% at 55% 45%,rgba(169,107,80,.10),transparent 70%);background-blend-mode:soft-light,normal,normal,normal}
+  .tex-coffee{background-color:#2B211D;background-image:var(--grain),radial-gradient(80% 60% at 18% 0%,rgba(167,121,85,.18),transparent 60%),radial-gradient(70% 60% at 85% 100%,rgba(0,0,0,.5),transparent 65%);background-blend-mode:soft-light,normal,normal}
+  .tex-graphite{background-color:#292725;background-image:var(--grain),radial-gradient(70% 60% at 50% 0%,rgba(167,121,85,.12),transparent 60%);background-blend-mode:soft-light,normal}
+  .card-tex{background-color:#F5EDDF;background-image:var(--grain),linear-gradient(180deg,rgba(255,255,255,.55),rgba(203,181,155,.14));background-blend-mode:soft-light,normal;transition:filter .3s,box-shadow .3s}
+  .card-tex:hover{filter:brightness(1.02)}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="font-body text-espresso antialiased">
+<div id="root"></div>
+
+<script type="text/babel" data-type="module">
+import React, {useState, useEffect, useRef, useMemo} from "https://esm.sh/react@18.3.1";
+import {createRoot} from "https://esm.sh/react-dom@18.3.1/client";
+import {motion, AnimatePresence, MotionConfig, useScroll, useSpring, useTransform, useMotionValue} from "https://esm.sh/framer-motion@11.11.9?deps=react@18.3.1";
+
+/* ============ ДАННЫЕ ============ */
+const IMG = p => "img/" + p;
+const NAV = [["menu","Меню"],["history","История"],["beans","Зёрна"],["builder","Конструктор"],["pairs","Пары"],["gallery","Галерея"],["contacts","Контакты"],["case","Проект"]];
+const SIZES = [{id:250,label:"250 мл",add:0},{id:350,label:"350 мл",add:40}];
+const BEANS = [
+  {id:"eth",name:"Эфиопия",notes:"цветочные ноты, цитрус, ягоды",acidity:5,body:3,pair:"флэт уайт, раф, фильтры",story:"Родина арабики. Кофе здесь рос диким ещё до того, как его начали выращивать целенаправленно.",pos:[57.9,53.3],side:"below"},
+  {id:"bra",name:"Бразилия",notes:"шоколад, орехи, карамель",acidity:1,body:5,pair:"эспрессо, капучино, латте",story:"Крупнейший производитель кофе в мире уже более 150 лет.",pos:[33.1,66.2],side:"right"},
+  {id:"col",name:"Колумбия",notes:"красные фрукты, карамель, шоколад",acidity:3,body:4,pair:"капучино, американо",story:"Высокогорные плантации Анд дают плотную сладкую чашку.",pos:[26.4,54.4],side:"below"},
+  {id:"crc",name:"Коста-Рика",notes:"цитрус, мёд, сладкие фрукты",acidity:4,body:3,pair:"флэт уайт, эспрессо",story:"Регион строгой обработки: здесь запрещён низкокачественный кофе.",pos:[24.3,50.3],side:"left"}
+];
+const SIDE = {
+  left:"right-full mr-2.5 top-1/2 -translate-y-1/2",
+  right:"left-full ml-2.5 top-1/2 -translate-y-1/2",
+  below:"top-full mt-2 left-1/2 -translate-x-1/2"
+};
+const EXTRAS = [
+  {id:"oat",name:"Овсяное молоко",add:50},{id:"coc",name:"Кокосовое молоко",add:60},
+  {id:"car",name:"Карамельный сироп",add:40},{id:"van",name:"Ванильный сироп",add:40},
+  {id:"shot",name:"Доп. шот эспрессо",add:70},{id:"cin",name:"Корица",add:30}
+];
+const MENU = {
+  coffee:{label:"Кофе",items:[
+    {id:"esp",name:"Эспрессо",price:150,desc:"Плотный и бархатистый, с карамельной пенкой крема.",toon:"esp",tint:"terra"},
+    {id:"ame",name:"Американо",price:180,desc:"Эспрессо и горячая вода — чисто и бодро.",toon:"ame",tint:"cocoa"},
+    {id:"cap",name:"Капучино",price:220,desc:"Классика с шелковистой молочной пеной и латте-артом.",toon:"cap",tint:"terra"},
+    {id:"lat",name:"Латте",price:250,desc:"Мягкий молочный напиток для неспешных утра.",toon:"lat",tint:"latte"},
+    {id:"fw",name:"Флэт уайт",price:240,desc:"Двойной эспрессо и тонкий слой молока: вкус кофе ярче.",toon:"fw",tint:"cream"},
+    {id:"raf",name:"Раф",price:280,desc:"Сливочный, нежный, с бутоном розы — фирменная подача.",toon:"raf",tint:"rose"}
+  ]},
+  cold:{label:"Холодные напитки",items:[
+    {id:"ilat",name:"Айс-латте",price:260,desc:"Холодное молоко, эспрессо и лёд в гранёном стакане.",toon:"ilat",tint:"pistachio"},
+    {id:"itone",name:"Айс-тоник эспрессо",price:270,desc:"Тоник, лёд и двойной эспрессо — освежающий контраст.",toon:"itone",tint:"pistachio"},
+    {id:"brraf",name:"Раф кокос-ягода",price:300,desc:"Холодный раф на кокосовом молоке с ягодным акцентом.",toon:"brraf",tint:"rose"},
+    {id:"limo",name:"Домашний лимонад",price:220,desc:"Цитрус, мёд и много льда. Сезонный вкус.",toon:"limo",tint:"amber"}
+  ]},
+  tea:{label:"Чай",items:[
+    {id:"black",name:"Чёрный чай",price:150,desc:"Плотный ассам с медовым послевкусием.",toon:"black",tint:"terra"},
+    {id:"green",name:"Зелёный чай",price:150,desc:"Нежный ганпаудер с травяной свежестью.",toon:"green",tint:"pistachio"},
+    {id:"seab",name:"Облепиховый чай",price:280,desc:"Облепиха, апельсин и розмарин — согревающий микс.",toon:"seab",tint:"amber"},
+    {id:"matcha",name:"Матча-латте",price:290,desc:"Японская матча на молоке с мягкой сладостью.",toon:"matcha",tint:"pistachio"}
+  ]},
+  desserts:{label:"Десерты",items:[
+    {id:"cro",name:"Круассан",price:190,desc:"Слоёный, с шоколадной начинкой и хрустящей корочкой.",toon:"cro",tint:"amber"},
+    {id:"che",name:"Чизкейк",price:280,desc:"Сливочный, на песочной основе, с ягодным соусом.",toon:"che",tint:"rose"},
+    {id:"bro",name:"Брауни",price:260,desc:"Влажный шоколадный брауни с солёной карамелью.",toon:"bro",tint:"cocoa"},
+    {id:"tir",name:"Тирамису",price:300,desc:"Маскарпоне, эспрессо и какао — классика без компромиссов.",toon:"tir",tint:"latte"},
+    {id:"coo",name:"Печенье с шоколадом",price:150,desc:"Хрустящее снаружи, тягучее внутри, много шоколада.",toon:"coo",tint:"amber"}
+  ]}
+};
+const ALL_ITEMS = Object.values(MENU).flatMap(c=>c.items.map(i=>({...i,cat:c.label})));
+const PAIRS = [
+  {d:"esp",s:"bro",why:"Горький шоколад подчёркивает плотность эспрессо."},
+  {d:"cap",s:"cro",why:"Сливочная пена и сливочное тесто — утренний дуэт."},
+  {d:"lat",s:"che",why:"Мягкий латте балансирует сладость чизкейка."},
+  {d:"fw",s:"coo",why:"Яркий кофе и шоколадное печенье: контраст текстур."}
+];
+const HISTORY = [
+  {year:"IX век",place:"Эфиопия",title:"Легенда о козочках и бодрости",legend:true,toon:"goat",tint:"terra",
+   text:"По преданию, пастух Калди заметил, что его козы, поев ягоды с кофейного дерева, становятся удивительно энергичными. Так мир впервые услышал о кофе — если верить легенде.",
+   facts:["Легенда о Калди записана лишь в XVII веке — её считают красивым преданием, а не фактом.","Эфиопия — родина арабики: дикие кофейные леса растут здесь до сих пор.","Кофейная ягода — фрукт: из её мякоти заваривают каскару."]},
+  {year:"XV век",place:"Йемен",title:"Первые кофейные традиции",legend:false,toon:"cezve",tint:"amber",
+   text:"В Йемене кофе начали выращивать и пить осознанно: суфийские монахи заваривали его, чтобы сохранять бодрость во время ночных бдений. От порта Моха разошлось само слово «мока».",
+   facts:["Йеменский порт Моха веками был главным кофейным рынком мира.","Слово «кофе» восходит к арабскому «qahwa».","Йеменские сорта мокко ценятся редкими до сих пор."]},
+  {year:"XVI век",place:"Арабский мир",title:"Кофейни Востока",legend:false,toon:"dallah",tint:"cocoa",
+   text:"В Мекке, Каире и Стамбуле открылись первые кофейни — qahveh khaneh. Здесь обсуждали новости, играли в нарды и слушали музыку: кофе стал общественной привычкой.",
+   facts:["Кофейни называли «школами мудрости» за споры и новости.","Кофе не раз пытались запрещать — и каждый раз он возвращался.","В Османской империи кофе подавали при дворах и в богатых домах."]},
+  {year:"XVII век",place:"Европа",title:"Эпоха первых кофеен",legend:false,toon:"house",tint:"latte",
+   text:"Венеция, Оксфорд, Лондон, Вена, Париж — кофейни расходятся по Европе. В Англии их прозвали «penny universities»: за пенни ты получал чашку кофе и час умного разговора.",
+   facts:["Одна из первых кофеен Европы открылась в Венеции около 1645 года.","Лондонские кофейни XVII века стали прообразом бирж и клубов.","Вокруг кофе спорили врачи, духовенство и политики."]},
+  {year:"XX–XXI век",place:"Современность",title:"Specialty и осознанный выбор",legend:false,toon:"dripper",tint:"pistachio",
+   text:"От эспрессо-машин начала XX века — к «третьей волне»: кофе осмысляют как продукт с терруаром, оценкой и историей фермы. Термин specialty coffee появился в 1974 году.",
+   facts:["Термин «specialty coffee» ввела Эрна Кнутсен в 1974 году.","Оценка чашки по протоколу SCA: specialty — от 80 баллов из 100.","Современная культура делает ставку на происхождение, обжарку и свежесть."]}
+];
+const GALLERY = [
+  {src:IMG("about-1.jpg"),cap:"Зал с панорамными окнами",span:"md:col-span-3 md:row-span-2"},
+  {src:IMG("gallery-1.jpg"),cap:"Витрина десертов",span:"md:col-span-2"},
+  {src:IMG("gallery-10.jpg"),cap:"Бар и кофемашина",span:"md:col-span-2 md:row-span-2"},
+  {src:IMG("gallery-13.jpg"),cap:"Капучино и круассан",span:"md:col-span-1"},
+  {src:IMG("gallery-5.jpg"),cap:"Цветы у окна",span:"md:col-span-2"},
+  {src:IMG("gallery-9.jpg"),cap:"Раф с розой и неон",span:"md:col-span-2"},
+  {src:IMG("gallery-8.jpg"),cap:"Стойка с подсветкой",span:"md:col-span-2"},
+  {src:IMG("gallery-14.jpg"),cap:"Кофе на террасе",span:"md:col-span-1"},
+  {src:IMG("gallery-7.jpg"),cap:"Фирменные стаканы",span:"md:col-span-2"},
+  {src:IMG("about-2.jpg"),cap:"Тёплый вечерний столик",span:"md:col-span-2"}
+];
+const CASE_CARDS = [
+  {t:"Арт-дирекшн",d:"Палитра снята с реального интерьера: кофейный, карамель, терракота, молоко, беж, графит. Фактуры бумаги, штукатурки, льна и дерева — слоями, без кирпича.",toon:"house",tint:"latte"},
+  {t:"Интерактив",d:"Меню-конфигуратор с живым пересчётом цены, карта регионов, таймлайн истории, конструктор из шести шагов, пары и корзина с редактированием позиций.",toon:"dripper",tint:"pistachio"},
+  {t:"Инженерия",d:"React 18 + Tailwind + Framer Motion. Клиентское состояние, сохранение заказа, scrollspy, focus-trap, Esc, блокировка прокрутки, reduced-motion.",toon:"cezve",tint:"amber"}
+];
+const CASE_FEATURES = [
+  "19 позиций меню с настройкой размера, зерна и добавок",
+  "Конструктор напитка: 6 шагов и итоговый набор",
+  "Карта мира: точки открывают страну по клику",
+  "Корзина сохраняется между перезагрузками",
+  "Быстрое добавление прямо из карточки меню",
+  "Галерея с полноэкранным просмотром и клавиатурой",
+  "Бумажные SVG-иконки с рваным краем и зерном",
+  "Доступность: фокус-ловушки, Esc, aria-подписи"
+];
+const fmt = n => n.toLocaleString("ru-RU") + " ₽";
+const findItem = id => ALL_ITEMS.find(i=>i.id===id);
+const unitPrice = (item,sizeId,extraIds) =>
+  item.price + (SIZES.find(s=>s.id===sizeId)?.add||0) + extraIds.reduce((a,id)=>a+(EXTRAS.find(e=>e.id===id)?.add||0),0);
+const isDrinkCat = cat => cat!=="Десерты";
+const hasBeanCat = cat => cat==="Кофе" || cat==="Холодные напитки";
+const extrasFor = cat => cat==="Чай" ? EXTRAS.filter(e=>e.id!=="shot") : EXTRAS;
+
+/* ============ ХУКИ ============ */
+let lockCount = 0;
+function useScrollLock(active){
+  useEffect(()=>{
+    if(!active) return;
+    lockCount++;
+    document.body.style.overflow="hidden";
+    return ()=>{
+      lockCount=Math.max(0,lockCount-1);
+      if(lockCount===0) document.body.style.overflow="";
+    };
+  },[active]);
+}
+const FOCUSABLE = 'a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])';
+function useFocusTrap(ref,active){
+  useEffect(()=>{
+    if(!active||!ref.current) return;
+    const node=ref.current, prev=document.activeElement;
+    const first=node.querySelector(FOCUSABLE);
+    if(first) first.focus();
+    const onKey=e=>{
+      if(e.key!=="Tab") return;
+      const items=Array.prototype.slice.call(node.querySelectorAll(FOCUSABLE)).filter(el=>el.offsetParent!==null);
+      if(!items.length) return;
+      const f=items[0], l=items[items.length-1];
+      if(e.shiftKey && document.activeElement===f){e.preventDefault();l.focus();}
+      else if(!e.shiftKey && document.activeElement===l){e.preventDefault();f.focus();}
+    };
+    node.addEventListener("keydown",onKey);
+    return ()=>{node.removeEventListener("keydown",onKey); if(prev&&prev.focus)prev.focus();};
+  },[active,ref]);
+}
+function useEscape(active,fn){
+  useEffect(()=>{
+    if(!active) return;
+    const k=e=>{if(e.key==="Escape"){e.stopPropagation();fn();}};
+    window.addEventListener("keydown",k);
+    return ()=>window.removeEventListener("keydown",k);
+  },[active,fn]);
+}
+
+/* ============ БУМАЖНЫЕ ИКОНКИ ============ */
+const OUT = "#3B2C23";
+function PaperDefs(){
+  return (
+    <svg aria-hidden="true" focusable="false" style={{position:"absolute",width:0,height:0,overflow:"hidden"}}>
+      <defs>
+        <filter id="pdk" x="-25%" y="-25%" width="150%" height="150%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="6"/>
+        </filter>
+        <filter id="pgr" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3" result="n"/>
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.23  0 0 0 0 0.17  0 0 0 0 0.12  0 0 0 0.55 0" result="c"/>
+          <feComposite in="c" in2="SourceGraphic" operator="in"/>
+        </filter>
+        <filter id="psh" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="5" stdDeviation="6" floodColor="#2B211D" floodOpacity="0.28"/>
+        </filter>
+        <linearGradient id="plg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity=".5"/>
+          <stop offset=".55" stopColor="#FFFFFF" stopOpacity="0"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
+function PaperIcon({paper="#EFDFC8",rot=0,className="",children}){
+  const rx=useMotionValue(0), ry=useMotionValue(0);
+  const srx=useSpring(rx,{stiffness:160,damping:18}), sry=useSpring(ry,{stiffness:160,damping:18});
+  const onMove=e=>{
+    if(e.pointerType && e.pointerType!=="mouse") return;
+    const r=e.currentTarget.getBoundingClientRect();
+    ry.set(((e.clientX-r.left)/r.width-.5)*14);
+    rx.set(-((e.clientY-r.top)/r.height-.5)*14);
+  };
+  const reset=()=>{rx.set(0);ry.set(0);};
+  return (
+    <motion.div onPointerMove={onMove} onPointerLeave={reset} style={{rotateX:srx,rotateY:sry,transformPerspective:700,background:"radial-gradient(closest-side, rgba(203,181,155,.30), rgba(203,181,155,0))"}}
+      className={"relative flex items-center justify-center overflow-hidden "+className}>
+      <svg viewBox="0 0 200 200" className="w-full h-full">
+        <g transform={"rotate("+rot+" 100 100)"}>
+          <g filter="url(#psh)">
+            <circle cx="100" cy="100" r="84" fill={paper} filter="url(#pdk)"/>
+          </g>
+          <g filter="url(#pdk)">
+            <circle cx="100" cy="100" r="84" fill="url(#plg)"/>
+            <circle cx="100" cy="100" r="84" fill="#3B2C23" opacity=".10" filter="url(#pgr)" style={{mixBlendMode:"multiply"}}/>
+            <g stroke="#8A6F52" strokeWidth="1" opacity=".18" fill="none">
+              <path d="M62 74 q12 3 22 0"/><path d="M118 66 q10 -2 18 1"/><path d="M70 138 q14 2 24 -1"/><path d="M126 142 q8 2 14 0"/>
+            </g>
+            <rect x="72" y="6" width="56" height="14" fill="#CBB59B" opacity=".55" transform="rotate(-6 100 13)"/>
+          </g>
+          {children}
+        </g>
+      </svg>
+    </motion.div>
+  );
+}
+const Face = ({x,y,s=1,c=OUT}) => (
+  <g transform={"translate("+x+" "+y+") scale("+s+")"}>
+    <circle cx="-10" cy="0" r="3.4" fill={c}/>
+    <circle cx="10" cy="0" r="3.4" fill={c}/>
+    <path d="M-6 8 Q0 14 6 8" stroke={c} strokeWidth="2.6" fill="none" strokeLinecap="round"/>
+    <circle cx="-17" cy="5" r="4" fill="#D8A8B4" opacity=".8"/>
+    <circle cx="17" cy="5" r="4" fill="#D8A8B4" opacity=".8"/>
+  </g>
+);
+const Steam = ({x,y,o=.5}) => (
+  <g stroke={OUT} strokeWidth="3" fill="none" strokeLinecap="round" opacity={o}>
+    <path d={"M"+(x-8)+" "+y+" q4 -8 0 -14 q-4 -6 0 -12"}/>
+    <path d={"M"+(x+8)+" "+y+" q4 -8 0 -14 q-4 -6 0 -12"}/>
+  </g>
+);
+const Spark = ({x,y,c="#A77955"}) => (
+  <path d={"M"+x+" "+(y-6)+" L"+(x+2)+" "+(y-2)+" L"+(x+6)+" "+y+" L"+(x+2)+" "+(y+2)+" L"+x+" "+(y+6)+" L"+(x-2)+" "+(y+2)+" L"+(x-6)+" "+y+" L"+(x-2)+" "+(y-2)+" Z"} fill={c}/>
+);
+const TOONS = {
+  esp:<g>
+    <ellipse cx="100" cy="152" rx="46" ry="10" fill="#F5EDDF" stroke={OUT} strokeWidth="3"/>
+    <path d="M132 108 q22 6 0 30" fill="none" stroke={OUT} strokeWidth="5" strokeLinecap="round"/>
+    <path d="M68 100 h64 v22 a32 26 0 0 1 -64 0 z" fill="#A96B50" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <ellipse cx="100" cy="100" rx="32" ry="9" fill="#C9955C" stroke={OUT} strokeWidth="3"/>
+    <path d="M88 98 q12 6 24 0" stroke="#8F5741" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+    <Face x={100} y={126} s={.9}/><Steam x={100} y={82}/>
+    <Spark x={52} y={70}/><Spark x={150} y={86} c="#D8A8B4"/>
+  </g>,
+  ame:<g>
+    <ellipse cx="100" cy="156" rx="44" ry="9" fill="#F5EDDF" stroke={OUT} strokeWidth="3"/>
+    <path d="M134 104 q20 8 0 34" fill="none" stroke={OUT} strokeWidth="5" strokeLinecap="round"/>
+    <path d="M66 96 h68 v34 a34 24 0 0 1 -68 0 z" fill="#EFE6D8" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <ellipse cx="100" cy="96" rx="34" ry="9" fill="#5A4130" stroke={OUT} strokeWidth="3"/>
+    <Face x={100} y={124}/><Steam x={100} y={78}/><Spark x={148} y={70}/>
+  </g>,
+  cap:<g>
+    <ellipse cx="100" cy="154" rx="48" ry="10" fill="#F5EDDF" stroke={OUT} strokeWidth="3"/>
+    <path d="M62 106 h76 v8 a38 30 0 0 1 -76 0 z" fill="#A96B50" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <ellipse cx="100" cy="106" rx="38" ry="11" fill="#F0E3D1" stroke={OUT} strokeWidth="3"/>
+    <path d="M100 99 q-8 7 0 14 q8 -7 0 -14" fill="#A77955"/>
+    <path d="M100 99 v14" stroke="#F0E3D1" strokeWidth="2"/>
+    <Face x={100} y={130} s={.95}/><Steam x={100} y={86}/>
+    <Spark x={50} y={78} c="#D8A8B4"/><Spark x={152} y={92}/>
+  </g>,
+  lat:<g>
+    <path d="M74 62 h52 l-7 92 h-38 z" fill="#F5EDDF" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <path d="M78 96 h44 l-2 26 h-40 z" fill="#A77955"/>
+    <path d="M80 122 h40 l-2 28 h-36 z" fill="#CBB59B"/>
+    <ellipse cx="100" cy="64" rx="26" ry="7" fill="#F0E3D1" stroke={OUT} strokeWidth="3"/>
+    <Face x={100} y={112} s={.9}/><Steam x={100} y={46}/><Spark x={140} y={70} c="#D8A8B4"/>
+  </g>,
+  fw:<g>
+    <ellipse cx="100" cy="152" rx="46" ry="10" fill="#F5EDDF" stroke={OUT} strokeWidth="3"/>
+    <path d="M64 104 h72 v8 a36 28 0 0 1 -72 0 z" fill="#EFE6D8" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <ellipse cx="100" cy="104" rx="36" ry="10" fill="#CBB59B" stroke={OUT} strokeWidth="3"/>
+    <path d="M100 98 c-6 -6 -14 2 0 12 c14 -10 6 -18 0 -12 z" fill="#A77955"/>
+    <Face x={100} y={128} s={.95}/><Steam x={100} y={84}/>
+  </g>,
+  raf:<g>
+    <path d="M72 74 h56 v66 a10 10 0 0 1 -10 10 h-36 a10 10 0 0 1 -10 -10 z" fill="#EAD3C3" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <path d="M72 92 q14 -12 28 0 q14 12 28 0" fill="none" stroke="#F5EDDF" strokeWidth="10" strokeLinecap="round"/>
+    <circle cx="100" cy="66" r="12" fill="#C98D9C" stroke={OUT} strokeWidth="3"/>
+    <path d="M100 58 q6 4 0 8 q-6 -4 0 -8" fill="#A96B7C"/>
+    <path d="M100 54 q8 -6 12 0" stroke="#7E9464" strokeWidth="3" fill="none" strokeLinecap="round"/>
+    <Face x={100} y={118} s={.95}/>
+    <Spark x={56} y={64} c="#D8A8B4"/><Spark x={146} y={84} c="#D8A8B4"/>
+  </g>,
+  ilat:<g>
+    <path d="M74 60 h52 l-7 94 h-38 z" fill="#CBB59B" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <path d="M78 60 h44 l-1 14 h-42 z" fill="#F5EDDF"/>
+    <rect x="84" y="86" width="16" height="16" rx="4" fill="#DDEDEA" stroke={OUT} strokeWidth="2.5" transform="rotate(-12 92 94)"/>
+    <rect x="104" y="102" width="15" height="15" rx="4" fill="#DDEDEA" stroke={OUT} strokeWidth="2.5" transform="rotate(14 111 109)"/>
+    <rect x="86" y="118" width="14" height="14" rx="4" fill="#DDEDEA" stroke={OUT} strokeWidth="2.5" transform="rotate(-8 93 125)"/>
+    <path d="M112 40 l10 -14" stroke="#A96B50" strokeWidth="7" strokeLinecap="round"/>
+    <path d="M112 40 l-6 34" stroke="#A96B50" strokeWidth="7" strokeLinecap="round"/>
+    <Face x={98} y={140} s={.85}/><Spark x={146} y={64}/>
+  </g>,
+  itone:<g>
+    <path d="M76 58 h48 l-6 96 h-36 z" fill="#EAF3EA" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <circle cx="92" cy="86" r="4" fill="#FFFFFF" stroke={OUT} strokeWidth="2"/>
+    <circle cx="106" cy="102" r="3" fill="#FFFFFF" stroke={OUT} strokeWidth="2"/>
+    <circle cx="96" cy="120" r="3.5" fill="#FFFFFF" stroke={OUT} strokeWidth="2"/>
+    <circle cx="124" cy="62" r="12" fill="#E9C87E" stroke={OUT} strokeWidth="3"/>
+    <path d="M124 52 v20 M114 62 h20 M117 55 l14 14 M131 55 l-14 14" stroke={OUT} strokeWidth="2"/>
+    <path d="M96 40 l8 -12" stroke="#9BA47F" strokeWidth="7" strokeLinecap="round"/>
+    <Face x={98} y={136} s={.85}/>
+  </g>,
+  brraf:<g>
+    <path d="M72 70 h56 v70 a10 10 0 0 1 -10 10 h-36 a10 10 0 0 1 -10 -10 z" fill="#E5BFC9" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <path d="M72 88 q14 -12 28 0 q14 12 28 0" fill="none" stroke="#F5EDDF" strokeWidth="10" strokeLinecap="round"/>
+    <circle cx="88" cy="62" r="7" fill="#A05266" stroke={OUT} strokeWidth="2.5"/>
+    <circle cx="104" cy="56" r="7" fill="#A05266" stroke={OUT} strokeWidth="2.5"/>
+    <circle cx="116" cy="64" r="6" fill="#C98D9C" stroke={OUT} strokeWidth="2.5"/>
+    <Face x={100} y={118} s={.95}/><Spark x={54} y={60} c="#D8A8B4"/>
+  </g>,
+  limo:<g>
+    <path d="M76 62 h48 l-6 92 h-36 z" fill="#E9C87E" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <circle cx="94" cy="92" r="10" fill="#F5EDDF" stroke={OUT} strokeWidth="2.5"/>
+    <path d="M94 84 v16 M86 92 h16" stroke="#A77955" strokeWidth="2"/>
+    <circle cx="106" cy="118" r="3.5" fill="#FFFFFF" stroke={OUT} strokeWidth="2"/>
+    <circle cx="92" cy="132" r="3" fill="#FFFFFF" stroke={OUT} strokeWidth="2"/>
+    <path d="M110 44 l10 -14" stroke="#A96B50" strokeWidth="7" strokeLinecap="round"/>
+    <Face x={98} y={140} s={.85}/><Spark x={140} y={70}/>
+  </g>,
+  black:<g>
+    <path d="M62 108 l-16 -10 q-4 14 12 18 z" fill="#A96B50" stroke={OUT} strokeWidth="3" strokeLinejoin="round"/>
+    <ellipse cx="102" cy="120" rx="40" ry="30" fill="#A96B50" stroke={OUT} strokeWidth="3.5"/>
+    <path d="M140 112 q18 8 2 26" fill="none" stroke={OUT} strokeWidth="5" strokeLinecap="round"/>
+    <ellipse cx="102" cy="92" rx="16" ry="6" fill="#8F5741" stroke={OUT} strokeWidth="3"/>
+    <circle cx="102" cy="84" r="5" fill="#A77955" stroke={OUT} strokeWidth="2.5"/>
+    <Face x={102} y={122}/><Steam x={70} y={84} o={.4}/><Spark x={150} y={76}/>
+  </g>,
+  green:<g>
+    <ellipse cx="100" cy="152" rx="44" ry="9" fill="#F5EDDF" stroke={OUT} strokeWidth="3"/>
+    <path d="M66 102 h68 v10 a34 26 0 0 1 -68 0 z" fill="#EFE6D8" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <ellipse cx="100" cy="102" rx="34" ry="9" fill="#A9BE8B" stroke={OUT} strokeWidth="3"/>
+    <path d="M104 96 q10 -10 16 -2 q-8 8 -16 2 z" fill="#7E9464" stroke={OUT} strokeWidth="2"/>
+    <Face x={100} y={128} s={.95}/><Steam x={100} y={82}/>
+  </g>,
+  seab:<g>
+    <path d="M68 96 h64 v30 a32 24 0 0 1 -64 0 z" fill="#C98A5A" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <path d="M132 102 q18 6 0 26" fill="none" stroke={OUT} strokeWidth="5" strokeLinecap="round"/>
+    <ellipse cx="100" cy="96" rx="32" ry="9" fill="#C07840" stroke={OUT} strokeWidth="3"/>
+    <circle cx="70" cy="76" r="6" fill="#C07840" stroke={OUT} strokeWidth="2.5"/>
+    <circle cx="82" cy="68" r="6" fill="#C98A5A" stroke={OUT} strokeWidth="2.5"/>
+    <path d="M88 62 q8 -8 14 -2" stroke="#7E9464" strokeWidth="3" fill="none" strokeLinecap="round"/>
+    <Face x={100} y={122}/><Steam x={112} y={78}/>
+  </g>,
+  matcha:<g>
+    <path d="M74 78 h52 l-6 72 h-40 z" fill="#9DB47C" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <path d="M76 78 h48 l-1 12 h-46 z" fill="#F0E3D1"/>
+    <ellipse cx="100" cy="78" rx="26" ry="7" fill="#F0E3D1" stroke={OUT} strokeWidth="3"/>
+    <path d="M96 74 q4 -6 10 -4" stroke="#7E9464" strokeWidth="3" fill="none" strokeLinecap="round"/>
+    <Face x={99} y={118} s={.9}/><Steam x={100} y={58}/><Spark x={142} y={66} c="#9BA47F"/>
+  </g>,
+  cro:<g>
+    <path d="M42 128 Q60 84 100 84 Q140 84 158 128 Q136 108 100 108 Q64 108 42 128 Z" fill="#C9955C" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <path d="M78 90 q-6 10 -4 20 M122 90 q6 10 4 20" stroke={OUT} strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+    <Face x={100} y={100} s={.8}/>
+    <Spark x={52} y={70}/><Spark x={150} y={74} c="#D8A8B4"/>
+    <circle cx="70" cy="140" r="3" fill="#C9955C"/><circle cx="132" cy="142" r="3" fill="#C9955C"/>
+  </g>,
+  che:<g>
+    <path d="M58 142 L100 66 L142 142 Z" fill="#F0E3D1" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <path d="M58 142 h84 v10 h-84 z" fill="#C9955C" stroke={OUT} strokeWidth="3" strokeLinejoin="round"/>
+    <circle cx="100" cy="62" r="9" fill="#A05266" stroke={OUT} strokeWidth="3"/>
+    <path d="M100 53 q6 -6 10 -2" stroke="#7E9464" strokeWidth="3" fill="none" strokeLinecap="round"/>
+    <Face x={100} y={120} s={.9}/><Spark x={56} y={84} c="#D8A8B4"/>
+  </g>,
+  bro:<g>
+    <rect x="60" y="90" width="80" height="56" rx="12" fill="#5A4130" stroke={OUT} strokeWidth="3.5"/>
+    <path d="M64 96 q10 8 20 0 q10 8 20 0 q10 8 20 0 q8 6 12 2" fill="none" stroke="#C9955C" strokeWidth="4" strokeLinecap="round"/>
+    <Face x={100} y={124} s={.95} c="#F0E3D1"/>
+    <circle cx="52" cy="150" r="3.5" fill="#5A4130"/><circle cx="150" cy="148" r="3" fill="#5A4130"/>
+    <Spark x={148} y={76}/>
+  </g>,
+  tir:<g>
+    <path d="M70 76 h60 v68 a8 8 0 0 1 -8 8 h-44 a8 8 0 0 1 -8 -8 z" fill="#F0E3D1" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <path d="M72 100 h56 M72 122 h56" stroke="#A77955" strokeWidth="8"/>
+    <ellipse cx="100" cy="76" rx="30" ry="8" fill="#7A5240" stroke={OUT} strokeWidth="3"/>
+    <circle cx="92" cy="74" r="2" fill="#F0E3D1"/><circle cx="106" cy="76" r="2" fill="#F0E3D1"/>
+    <Face x={100} y={134} s={.9}/><Spark x={146} y={64}/>
+  </g>,
+  coo:<g>
+    <circle cx="100" cy="112" r="42" fill="#C9955C" stroke={OUT} strokeWidth="3.5"/>
+    <circle cx="76" cy="96" r="6" fill="#5A4130"/><circle cx="124" cy="94" r="6" fill="#5A4130"/>
+    <circle cx="72" cy="130" r="5" fill="#5A4130"/><circle cx="128" cy="130" r="5" fill="#5A4130"/>
+    <Face x={100} y={112}/><Spark x={150} y={64} c="#D8A8B4"/>
+  </g>,
+  goat:<g>
+    <path d="M80 60 q-12 -16 2 -20 M120 60 q12 -16 -2 -20" stroke={OUT} strokeWidth="4" fill="none" strokeLinecap="round"/>
+    <ellipse cx="64" cy="78" rx="12" ry="7" fill="#EFE6D8" stroke={OUT} strokeWidth="3" transform="rotate(-20 64 78)"/>
+    <ellipse cx="136" cy="78" rx="12" ry="7" fill="#EFE6D8" stroke={OUT} strokeWidth="3" transform="rotate(20 136 78)"/>
+    <circle cx="100" cy="86" r="30" fill="#EFE6D8" stroke={OUT} strokeWidth="3.5"/>
+    <Face x={100} y={86} s={.9}/>
+    <path d="M40 142 q30 -14 60 0 q30 14 60 0" fill="none" stroke="#7E9464" strokeWidth="4" strokeLinecap="round"/>
+    <circle cx="60" cy="138" r="6" fill="#A05266" stroke={OUT} strokeWidth="2.5"/>
+    <circle cx="100" cy="144" r="6" fill="#A05266" stroke={OUT} strokeWidth="2.5"/>
+    <circle cx="140" cy="138" r="6" fill="#A05266" stroke={OUT} strokeWidth="2.5"/>
+    <Spark x={44} y={56}/><Spark x={158} y={60} c="#D8A8B4"/>
+  </g>,
+  cezve:<g>
+    <path d="M84 74 h32 l8 56 a10 10 0 0 1 -10 12 h-28 a10 10 0 0 1 -10 -12 z" fill="#A77955" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <path d="M116 84 q26 -6 30 6" fill="none" stroke={OUT} strokeWidth="6" strokeLinecap="round"/>
+    <ellipse cx="100" cy="74" rx="16" ry="5" fill="#7A5240" stroke={OUT} strokeWidth="3"/>
+    <Face x={98} y={112} s={.85}/><Steam x={96} y={56}/>
+    <path d="M154 50 A14 14 0 1 0 164 74 A11 11 0 1 1 154 50 Z" fill="#C98A5A" stroke={OUT} strokeWidth="2.5"/>
+    <Spark x={60} y={56}/>
+  </g>,
+  dallah:<g>
+    <path d="M88 60 h24 l6 18 q10 30 -6 52 q-4 8 -12 8 q-8 0 -12 -8 q-16 -22 -6 -52 z" fill="#C98A5A" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <path d="M86 80 l-18 -8 M116 80 l16 -10" stroke={OUT} strokeWidth="4" strokeLinecap="round"/>
+    <path d="M96 60 l4 -12 l4 12" fill="#C98A5A" stroke={OUT} strokeWidth="3" strokeLinejoin="round"/>
+    <circle cx="100" cy="44" r="4" fill="#A96B50" stroke={OUT} strokeWidth="2.5"/>
+    <path d="M92 98 h16 M90 110 h20" stroke="#7A5240" strokeWidth="3" strokeLinecap="round"/>
+    <Face x={100} y={124} s={.8}/>
+    <path d="M140 128 h22 v10 a11 8 0 0 1 -22 0 z" fill="#A96B50" stroke={OUT} strokeWidth="3" strokeLinejoin="round"/>
+    <Steam x={151} y={116} o={.4}/>
+  </g>,
+  house:<g>
+    <rect x="56" y="86" width="88" height="66" rx="6" fill="#EFE6D8" stroke={OUT} strokeWidth="3.5"/>
+    <path d="M50 86 h100 l-8 -18 h-84 z" fill="#A96B50" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <path d="M62 86 q6 10 12 0 q6 10 12 0 q6 10 12 0 q6 10 12 0 q6 10 12 0 q6 10 12 0 q6 10 12 0" fill="none" stroke="#A96B50" strokeWidth="4" strokeLinecap="round"/>
+    <rect x="88" y="112" width="24" height="40" rx="4" fill="#7A5240" stroke={OUT} strokeWidth="3"/>
+    <circle cx="72" cy="112" r="10" fill="#F5EDDF" stroke={OUT} strokeWidth="3"/>
+    <circle cx="128" cy="112" r="10" fill="#F5EDDF" stroke={OUT} strokeWidth="3"/>
+    <Face x={72} y={112} s={.5}/><Face x={128} y={112} s={.5}/>
+    <path d="M100 52 q4 -8 0 -14 M108 52 q4 -8 0 -14" stroke={OUT} strokeWidth="3" fill="none" strokeLinecap="round" opacity=".5"/>
+    <Spark x={44} y={64}/><Spark x={156} y={70} c="#D8A8B4"/>
+  </g>,
+  dripper:<g>
+    <path d="M70 66 h60 l-14 26 h-32 z" fill="#F5EDDF" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <path d="M82 74 q18 8 36 0" stroke={OUT} strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+    <circle cx="100" cy="104" r="4" fill="#7A5240"/>
+    <path d="M76 116 h48 v26 a8 8 0 0 1 -8 8 h-32 a8 8 0 0 1 -8 -8 z" fill="#CBB59B" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <path d="M124 122 q16 6 0 22" fill="none" stroke={OUT} strokeWidth="4.5" strokeLinecap="round"/>
+    <Face x={100} y={134} s={.85}/><Steam x={100} y={52} o={.4}/>
+    <Spark x={52} y={60} c="#9BA47F"/><Spark x={150} y={64}/>
+  </g>,
+  heart:<g>
+    <path d="M100 148 C60 120 46 96 62 78 c14 -16 30 -8 38 6 c8 -14 24 -22 38 -6 c16 18 2 42 -38 70 z" fill="#C98D9C" stroke={OUT} strokeWidth="3.5" strokeLinejoin="round"/>
+    <Face x={100} y={104} s={.85}/>
+    <Spark x={54} y={62} c="#D8A8B4"/><Spark x={150} y={66} c="#D8A8B4"/>
+  </g>
+};
+const TOON_BG = {terra:"#EFDFC8",cocoa:"#E7D7BF",latte:"#EDE0C9",amber:"#F0E2C6",rose:"#F2E2D6",pistachio:"#E9E4CE",cream:"#F1E6D2"};
+function Toon({v,tint="terra",className=""}){
+  const rot = ((v.charCodeAt(0)+v.length)%7)-3;
+  return <PaperIcon paper={TOON_BG[tint]||TOON_BG.terra} rot={rot} className={className}>{TOONS[v]||TOONS.esp}</PaperIcon>;
+}
+function Art({v,tint="terra",className=""}){
+  const C = {terra:"#A96B50",latte:"#CBB59B",amber:"#A77955"}[tint]||"#A96B50";
+  const P = {
+    cup:<g><path d="M30 44h40v14a20 20 0 0 1-20 20h0a20 20 0 0 1-20-20z"/><path d="M70 48h8a8 8 0 0 1 0 16h-8"/><path d="M42 34c0-6 6-6 6-12M56 34c0-6 6-6 6-12"/></g>,
+    beans:<g><ellipse cx="42" cy="46" rx="10" ry="14" transform="rotate(-20 42 46)"/><path d="M38 34c6 8 6 16 2 24"/><ellipse cx="64" cy="56" rx="10" ry="14" transform="rotate(15 64 56)"/><path d="M62 44c4 8 4 16 1 24"/></g>
+  };
+  return (
+    <PaperIcon paper="#EFDFC8" rot={-2} className={className}>
+      <g transform="translate(47 49) scale(1.02)" fill="none" stroke={C} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">{P[v]||P.cup}</g>
+    </PaperIcon>
+  );
+}
+const Thumb = ({item,className=""}) => <Toon v={item.toon} tint={item.tint} className={"w-full h-full "+className}/>;
+
+/* ============ UI МЕЛОЧИ ============ */
+const Price = ({v,className=""}) => (
+  <span className={"inline-block "+className}>
+    <AnimatePresence mode="popLayout" initial={false}>
+      <motion.span key={v} initial={{y:10,opacity:0}} animate={{y:0,opacity:1}} exit={{y:-10,opacity:0}} transition={{duration:.25}} className="inline-block">{fmt(v)}</motion.span>
+    </AnimatePresence>
+  </span>
+);
+const DotsDark = ({n,label}) => (
+  <div className="flex items-center gap-2">
+    <span className="text-[11px] uppercase tracking-[.18em] text-milk/50 w-24">{label}</span>
+    <div className="flex gap-1.5">{[1,2,3,4,5].map(i=>(<span key={i} className={"w-2.5 h-2.5 rounded-full "+(i<=n?"bg-caramellt":"bg-milk/15")}/>))}</div>
+  </div>
+);
+const Reveal = ({children,delay=0,className=""}) => (
+  <motion.div className={className} initial={{opacity:0,y:36}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:"-60px"}} transition={{duration:.7,delay,ease:[.22,.61,.36,1]}}>{children}</motion.div>
+);
+const SectionHead = ({over,title,sub,dark}) => (
+  <Reveal className="max-w-2xl">
+    <p className={"font-extrabold uppercase tracking-[.35em] text-xs mb-3 "+(dark?"text-caramellt":"text-terra")}>{over}</p>
+    <h2 className={"font-display text-4xl md:text-5xl "+(dark?"text-milk":"text-espresso")}>{title}</h2>
+    {sub && <p className={"mt-4 "+(dark?"text-milk/65":"text-espresso/60")}>{sub}</p>}
+  </Reveal>
+);
+
+/* ============ ПРЕЛОАДЕР / ЗНАК / НАВЕРХ ============ */
+function Preloader(){
+  return (
+    <motion.div className="fixed inset-0 z-[120] tex-coffee grid place-items-center" initial={{opacity:1}} exit={{opacity:0}} transition={{duration:.5}}>
+      <div className="text-center px-6">
+        <motion.div initial={{scale:.6,rotate:-14,opacity:0}} animate={{scale:1,rotate:-3,opacity:1}} transition={{type:"spring",damping:12,stiffness:180}} className="w-32 h-32 mx-auto">
+          <PaperIcon paper="#EFDFC8" rot={0} className="w-full h-full">
+            <text x="100" y="120" textAnchor="middle" fontFamily="Prata, serif" fontSize="56" fill="#A96B50">RÓ</text>
+          </PaperIcon>
+        </motion.div>
+        <div className="mt-7 flex justify-center gap-[.14em] font-display text-milk text-2xl tracking-[.3em]">
+          {"ROZERIN".split("").map((c,i)=>(
+            <motion.span key={i} initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{delay:.25+i*.06}}>{c}</motion.span>))}
+        </div>
+        <div className="mt-6 h-[3px] w-48 mx-auto bg-milk/15 rounded-full overflow-hidden">
+          <motion.div className="h-full bg-gradient-to-r from-terra via-caramellt to-latte" initial={{width:"0%"}} animate={{width:"100%"}} transition={{duration:1.05,ease:"easeInOut"}}/>
+        </div>
+        <p className="mt-4 text-milk/45 text-[10px] uppercase tracking-[.3em]">завариваем страницу</p>
+      </div>
+    </motion.div>
+  );
+}
+function WatermarkStamp(){
+  const [hide,setHide] = useState(false);
+  useEffect(()=>{
+    const on=()=>setHide(window.innerHeight+window.scrollY > document.body.scrollHeight-150);
+    on(); window.addEventListener("scroll",on,{passive:true}); window.addEventListener("resize",on);
+    return ()=>{window.removeEventListener("scroll",on);window.removeEventListener("resize",on);};
+  },[]);
+  return (
+    <AnimatePresence>
+      {!hide && (
+        <motion.div aria-hidden="true" initial={{opacity:0,y:16}} animate={{opacity:.88,y:0}} exit={{opacity:0,y:16}}
+          className="hidden md:block fixed left-4 bottom-4 z-[40] pointer-events-none select-none">
+          <div className="flex items-center gap-3 -rotate-2 bg-milk/90 backdrop-blur-sm rounded-2xl px-3.5 py-2.5 shadow-xl shadow-espresso/20 ring-1 ring-espresso/10">
+            <span className="w-10 h-10 grid place-items-center font-display text-lg text-terra bg-cream ring-1 ring-espresso/15" style={{borderRadius:"48% 52% 50% 50% / 52% 48% 52% 48%"}}>RÓ</span>
+            <span className="leading-tight">
+              <span className="block font-display text-espresso/80 text-sm tracking-[.18em]">ROZERIN</span>
+              <span className="block text-espresso/50 text-[9px] uppercase tracking-[.24em]">демо · веб-дизайн</span>
+            </span>
+          </div>
+        </motion.div>)}
+    </AnimatePresence>
+  );
+}
+function BackToTop(){
+  const [show,setShow] = useState(false);
+  useEffect(()=>{
+    const on=()=>setShow(window.scrollY > window.innerHeight*1.2);
+    on(); window.addEventListener("scroll",on,{passive:true});
+    return ()=>window.removeEventListener("scroll",on);
+  },[]);
+  return (
+    <AnimatePresence>
+      {show && (
+        <motion.button initial={{opacity:0,scale:.6,y:14}} animate={{opacity:1,scale:1,y:0}} exit={{opacity:0,scale:.6,y:14}}
+          onClick={()=>window.scrollTo({top:0,behavior:"smooth"})} aria-label="Наверх"
+          className="fixed right-4 bottom-4 z-[60] w-12 h-12 rounded-full bg-espresso text-milk ring-1 ring-milk/25 shadow-xl shadow-espresso/30 grid place-items-center text-xl hover:bg-terra transition-colors">↑</motion.button>)}
+    </AnimatePresence>
+  );
+}
+
+/* ============ МОДАЛКА ТОВАРА ============ */
+function ProductModal({state,onClose,onAdd,onUpdate}){
+  const {item,edit} = state;
+  const panel = useRef(null);
+  const drink = isDrinkCat(item.cat);
+  const beanable = hasBeanCat(item.cat);
+  const list = extrasFor(item.cat);
+  const [size,setSize] = useState(edit?.params.size||250);
+  const [bean,setBean] = useState(edit?.params.bean||"bra");
+  const [extras,setExtras] = useState(edit?.params.extras||[]);
+  const [qty,setQty] = useState(edit?.qty||1);
+  useFocusTrap(panel,true);
+  useEscape(true,onClose);
+  const unit = drink ? unitPrice(item,size,extras) : item.price;
+  const toggle = id => setExtras(p=>p.includes(id)?p.filter(x=>x!==id):[...p,id]);
+  const save = () => {
+    const line = {kind:"item",ref:item.id,name:item.name,item,unit,qty,params:{size:drink?size:null,bean:beanable?bean:null,extras}};
+    edit ? onUpdate(line) : onAdd(line);
+  };
+  return (
+    <motion.div className="fixed inset-0 z-[90] flex items-end md:items-center justify-center p-0 md:p-6" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}>
+      <div className="absolute inset-0 bg-espresso/70 backdrop-blur-sm" onClick={onClose}/>
+      <motion.div ref={panel} role="dialog" aria-modal="true" aria-label={item.name}
+        initial={{y:60,opacity:0,scale:.98}} animate={{y:0,opacity:1,scale:1}} exit={{y:40,opacity:0}} transition={{type:"spring",damping:26,stiffness:300}}
+        className="relative bg-milk w-full md:max-w-3xl max-h-[92vh] overflow-y-auto soft-bar rounded-t-3xl md:rounded-3xl grid md:grid-cols-2 shadow-2xl ring-1 ring-espresso/10">
+        <button onClick={onClose} aria-label="Закрыть" className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-espresso/10 hover:bg-terra hover:text-milk transition-colors grid place-items-center text-xl">×</button>
+        <div className="h-56 md:h-auto md:min-h-[420px] relative">
+          <Thumb item={item} className="absolute inset-0"/>
+          <span className="absolute left-4 top-4 bg-espresso/80 text-milk text-[11px] uppercase tracking-[.2em] px-3 py-1.5 rounded-full">{item.cat}</span>
+        </div>
+        <div className="p-6 md:p-8">
+          <h3 className="font-display text-3xl">{item.name}</h3>
+          <p className="text-espresso/60 mt-2 text-sm">{item.desc}</p>
+          <div className="h-px bg-espresso/10 my-4"/>
+          <p className="font-display text-2xl text-terra"><Price v={unit*qty}/></p>
+          {drink && <>
+            <p className="mt-5 mb-2 text-[11px] uppercase tracking-[.22em] text-espresso/50 font-bold">Размер</p>
+            <div className="flex gap-2">{SIZES.map(s=>(
+              <button key={s.id} onClick={()=>setSize(s.id)} className={"px-4 py-2.5 rounded-xl border text-sm font-semibold transition-all "+(size===s.id?"bg-terra border-terra text-milk shadow-lg shadow-terra/30":"border-espresso/20 hover:border-terra")}>{s.label}{s.add?" +"+s.add+" ₽":""}</button>))}
+            </div>
+          </>}
+          {beanable && <>
+            <p className="mt-5 mb-2 text-[11px] uppercase tracking-[.22em] text-espresso/50 font-bold">Сорт зёрен</p>
+            <div className="grid grid-cols-2 gap-2">{BEANS.map(b=>(
+              <button key={b.id} onClick={()=>setBean(b.id)} className={"text-left px-3.5 py-2.5 rounded-xl border text-sm transition-all "+(bean===b.id?"bg-espresso border-espresso text-milk":"border-espresso/20 hover:border-espresso/50")}>
+                <span className="font-bold block">{b.name}</span>
+                <span className={"text-[11px] "+(bean===b.id?"text-milk/65":"text-espresso/50")}>{b.notes}</span>
+              </button>))}
+            </div>
+          </>}
+          {drink && <>
+            <p className="mt-5 mb-2 text-[11px] uppercase tracking-[.22em] text-espresso/50 font-bold">Добавки</p>
+            <div className="flex flex-wrap gap-2">{list.map(e=>(
+              <button key={e.id} onClick={()=>toggle(e.id)} className={"px-3.5 py-2 rounded-full border text-xs font-semibold transition-all "+(extras.includes(e.id)?"bg-amber border-amber text-milk":"border-espresso/20 hover:border-amber")}>{e.name} +{e.add} ₽</button>))}
+            </div>
+          </>}
+          <div className="mt-6 pt-5 border-t border-espresso/10 flex items-center gap-4">
+            <div className="flex items-center gap-3 bg-cream rounded-full px-2 py-1.5">
+              <button onClick={()=>setQty(q=>Math.max(1,q-1))} className="w-8 h-8 rounded-full hover:bg-espresso/10 text-lg" aria-label="Меньше">−</button>
+              <span className="w-6 text-center font-bold">{qty}</span>
+              <button onClick={()=>setQty(q=>q+1)} className="w-8 h-8 rounded-full hover:bg-espresso/10 text-lg" aria-label="Больше">+</button>
+            </div>
+            <button onClick={save} className="flex-1 bg-terra hover:bg-terrad text-milk font-bold py-3.5 rounded-full transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-terra/30">
+              {edit?"Сохранить изменения":"Добавить в корзину"} · <Price v={unit*qty}/>
+            </button>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+/* ============ КОРЗИНА ============ */
+function CartDrawer({open,onClose,cart,setCart,onEdit,onToast,onClear}){
+  const panel = useRef(null);
+  useFocusTrap(panel,open);
+  useEscape(open,onClose);
+  const total = cart.reduce((a,l)=>a+l.unit*l.qty,0);
+  const setQty = (i,d)=>setCart(p=>p.map((l,j)=>j===i?{...l,qty:Math.max(1,l.qty+d)}:l));
+  const remove = i=>{setCart(p=>p.filter((_,j)=>j!==i));onToast("Позиция удалена");};
+  const paramsText = l => {
+    const p = l.params||{}; const out=[];
+    if(p.size)out.push(p.size+" мл");
+    if(p.bean)out.push(BEANS.find(b=>b.id===p.bean)?.name);
+    if(p.extras&&p.extras.length)out.push(p.extras.map(id=>EXTRAS.find(e=>e.id===id).name).join(", "));
+    if(p.dessert)out.push("десерт: "+p.dessert);
+    if(p.note)out.push(p.note);
+    return out.join(" · ");
+  };
+  return (
+    <AnimatePresence>
+      {open && <>
+        <motion.div className="fixed inset-0 z-[80] bg-espresso/60 backdrop-blur-sm" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={onClose}/>
+        <motion.aside ref={panel} role="dialog" aria-modal="true" aria-label="Корзина"
+          className="fixed right-0 top-0 bottom-0 z-[85] w-full max-w-md bg-milk shadow-2xl flex flex-col" initial={{x:"100%"}} animate={{x:0}} exit={{x:"100%"}} transition={{type:"spring",damping:30,stiffness:300}}>
+          <div className="flex items-center justify-between p-6 border-b border-espresso/10">
+            <h3 className="font-display text-2xl">Ваш заказ</h3>
+            <button onClick={onClose} aria-label="Закрыть корзину" className="w-10 h-10 rounded-full bg-espresso/10 hover:bg-terra hover:text-milk transition-colors grid place-items-center text-xl">×</button>
+          </div>
+          <div className="flex-1 overflow-y-auto soft-bar p-6 space-y-4">
+            {cart.length===0 && <div className="text-center pt-16">
+              <Toon v="cap" tint="latte" className="w-32 h-32 mx-auto"/>
+              <p className="mt-5 text-espresso/60">Пока пусто. Соберите свой кофе —<br/>это приятно.</p>
+              <button onClick={onClose} className="mt-5 text-terra font-bold underline underline-offset-4">Вернуться в меню</button>
+            </div>}
+            <AnimatePresence initial={false}>
+              {cart.map((l,i)=>(
+                <motion.div layout key={l.key} initial={{opacity:0,x:30}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-30}} className="flex gap-4 card-tex rounded-2xl p-3.5 shadow-sm">
+                  <div className="w-20 h-20 rounded-xl overflow-hidden flex-none">
+                    {l.item ? <Thumb item={l.item}/> : <Toon v="coo" tint="amber" className="w-full h-full"/>}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex justify-between gap-2">
+                      <p className="font-bold text-sm">{l.name}</p>
+                      <p className="font-display text-terra text-sm whitespace-nowrap"><Price v={l.unit*l.qty}/></p>
+                    </div>
+                    {paramsText(l) && <p className="text-[11px] text-espresso/55 mt-0.5 leading-snug">{paramsText(l)}</p>}
+                    <div className="flex items-center gap-2 mt-2.5">
+                      <button onClick={()=>setQty(i,-1)} className="w-7 h-7 rounded-full bg-espresso/10 hover:bg-espresso/20" aria-label="Меньше">−</button>
+                      <span className="w-5 text-center text-sm font-bold">{l.qty}</span>
+                      <button onClick={()=>setQty(i,1)} className="w-7 h-7 rounded-full bg-espresso/10 hover:bg-espresso/20" aria-label="Больше">+</button>
+                      <span className="ml-auto flex gap-3">
+                        {l.kind==="item" && <button onClick={()=>onEdit(l,i)} className="text-[11px] font-bold uppercase tracking-wider text-terra hover:underline underline-offset-4">Изменить</button>}
+                        <button onClick={()=>remove(i)} className="text-[11px] font-bold uppercase tracking-wider text-espresso/40 hover:text-cupred hover:underline underline-offset-4">Удалить</button>
+                      </span>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+          {cart.length>0 && <div className="p-6 border-t border-espresso/10 bg-cream">
+            <div className="flex justify-between items-center mb-4">
+              <span className="text-espresso/60 font-semibold">Итого</span>
+              <span className="font-display text-3xl text-espresso"><Price v={total}/></span>
+            </div>
+            <button onClick={()=>onToast("Демо-проект: оплата не подключена 🙂")} className="w-full bg-espresso hover:bg-cocoa text-milk font-bold py-4 rounded-full transition-all hover:-translate-y-0.5 hover:shadow-xl">Оформить заказ</button>
+            <div className="flex items-center justify-between mt-3">
+              <p className="text-[11px] text-espresso/45">Заказ сохраняется в браузере</p>
+              <button onClick={onClear} className="text-[11px] font-bold uppercase tracking-wider text-espresso/45 hover:text-cupred underline underline-offset-4">Очистить</button>
+            </div>
+          </div>}
+        </motion.aside>
+      </>}
+    </AnimatePresence>
+  );
+}
+
+/* ============ КОНСТРУКТОР ============ */
+function Builder({preBean,onAddLine,onOpenCart}){
+  const [step,setStep] = useState(0);
+  const [drink,setDrink] = useState(null);
+  const [bean,setBean] = useState(preBean||"bra");
+  const [size,setSize] = useState(250);
+  const [extras,setExtras] = useState([]);
+  const [dessert,setDessert] = useState(null);
+  const [done,setDone] = useState(false);
+  const doneRef = useRef(null);
+  useEffect(()=>{if(preBean)setBean(preBean);},[preBean]);
+  useScrollLock(done);
+  useFocusTrap(doneRef,done);
+  useEscape(done,()=>setDone(false));
+  const coffee = MENU.coffee.items;
+  const dItem = drink?findItem(drink):null;
+  const sItem = dessert?findItem(dessert):null;
+  const selBean = BEANS.find(b=>b.id===bean);
+  const total = (dItem?unitPrice(dItem,size,extras):0) + (sItem?sItem.price:0);
+  const toggle = id => setExtras(p=>p.includes(id)?p.filter(x=>x!==id):[...p,id]);
+  const steps = ["Напиток","Зёрна","Размер","Ингредиенты","Десерт","Итог"];
+  const canNext = step!==0 || !!drink;
+  const add = () => {
+    onAddLine({kind:"custom",ref:"builder",name:dItem.name+(sItem?" + "+sItem.name:""),item:dItem,unit:total,qty:1,
+      params:{size,bean,extras,dessert:sItem?sItem.name:null,note:"Собрано в конструкторе"}});
+    setDone(true);
+  };
+  const reset = () => {setStep(0);setDrink(null);setExtras([]);setDessert(null);setDone(false);};
+  return (
+    <section id="builder" className="tex-coffee py-24 text-milk relative overflow-hidden">
+      <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-terra/20 blur-3xl"/>
+      <div className="absolute -bottom-40 -left-24 w-96 h-96 rounded-full bg-amber/10 blur-3xl"/>
+      <div className="container mx-auto px-5 max-w-6xl relative">
+        <Reveal>
+          <p className="text-caramellt font-extrabold uppercase tracking-[.35em] text-xs mb-3">конструктор</p>
+          <h2 className="font-display text-4xl md:text-5xl text-milk">Собери свой кофе</h2>
+          <p className="text-milk/65 mt-4 max-w-xl">Шесть шагов — и у вас напиток, собранный под ваше настроение. Цена пересчитывается на лету.</p>
+        </Reveal>
+        <div className="flex gap-2 md:gap-3 mt-10 overflow-x-auto soft-bar pb-2">
+          {steps.map((s,i)=>(
+            <button key={s} onClick={()=>{if(i<=step)setStep(i);}} className={"flex-none px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all "+(i===step?"bg-terra text-milk shadow-lg shadow-terra/40":i<step?"bg-milk/15 text-milk hover:bg-milk/25":"bg-milk/5 text-milk/40")}>
+              {i+1}. {s}
+            </button>))}
+        </div>
+        <div className="mt-4 h-1.5 bg-milk/10 rounded-full overflow-hidden">
+          <motion.div className="h-full bg-gradient-to-r from-terra to-caramellt rounded-full" animate={{width:((step+1)/6*100)+"%"}} transition={{type:"spring",damping:25}}/>
+        </div>
+        <div className="mt-8 min-h-[420px]">
+          <AnimatePresence mode="wait">
+            <motion.div key={step} initial={{opacity:0,x:40}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-40}} transition={{duration:.35}}>
+              {step===0 && <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                {coffee.map(c=>(
+                  <button key={c.id} onClick={()=>{setDrink(c.id);setStep(1);}} className={"text-left rounded-2xl overflow-hidden border transition-all hover:-translate-y-1 "+(drink===c.id?"border-terra":"border-milk/10 hover:border-terra/60")}>
+                    <div className="h-36 relative"><Thumb item={c} className="absolute inset-0"/></div>
+                    <div className="p-4 bg-milk/5"><p className="font-bold">{c.name}</p><p className="text-caramellt text-sm font-display">{fmt(c.price)}</p></div>
+                  </button>))}
+              </div>}
+              {step===1 && <div className="grid md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-2 gap-3">{BEANS.map(b=>(
+                  <button key={b.id} onClick={()=>setBean(b.id)} className={"text-left p-4 rounded-2xl border transition-all "+(bean===b.id?"bg-terra/25 border-terra":"border-milk/10 hover:border-terra/60")}>
+                    <Art v="beans" tint={bean===b.id?"amber":"latte"} className="h-24 rounded-xl mb-3"/>
+                    <p className="font-bold">{b.name}</p><p className="text-[11px] text-milk/60 mt-1">{b.notes}</p>
+                  </button>))}
+                </div>
+                <div className="bg-milk/5 rounded-2xl p-6 flex flex-col justify-center gap-3">
+                  <p className="text-milk/65 text-sm">Вкусовой профиль выбранного зерна:</p>
+                  <p className="font-display text-2xl text-caramellt">{selBean.notes}</p>
+                  <DotsDark n={selBean.acidity} label="кислотность"/>
+                  <DotsDark n={selBean.body} label="насыщенность"/>
+                </div>
+              </div>}
+              {step===2 && <div className="flex flex-col md:flex-row gap-4">
+                {SIZES.map(s=>(
+                  <button key={s.id} onClick={()=>setSize(s.id)} className={"flex-1 p-8 rounded-2xl border text-left transition-all "+(size===s.id?"bg-terra/25 border-terra":"border-milk/10 hover:border-terra/60")}>
+                    <div className={"rounded-full border-2 mx-auto mb-5 "+(size===s.id?"border-caramellt":"border-milk/25")} style={{width:s.id===250?70:88,height:s.id===250?90:110}}/>
+                    <p className="font-display text-2xl text-center">{s.label}</p>
+                    <p className="text-center text-milk/60 text-sm mt-1">{s.add?"+"+s.add+" ₽":"базовая цена"}</p>
+                  </button>))}
+              </div>}
+              {step===3 && <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                {EXTRAS.map(e=>(
+                  <button key={e.id} onClick={()=>toggle(e.id)} className={"p-5 rounded-2xl border text-left transition-all "+(extras.includes(e.id)?"bg-amber/25 border-caramellt":"border-milk/10 hover:border-caramellt/60")}>
+                    <p className="font-bold text-sm">{e.name}</p>
+                    <p className="text-caramellt text-sm mt-1 font-display">+{e.add} ₽</p>
+                    <p className={"text-[11px] mt-2 "+(extras.includes(e.id)?"text-caramellt":"text-milk/45")}>{extras.includes(e.id)?"✓ добавлено":"нажмите, чтобы добавить"}</p>
+                  </button>))}
+              </div>}
+              {step===4 && <div>
+                <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+                  {MENU.desserts.items.map(ds=>(
+                    <button key={ds.id} onClick={()=>setDessert(dessert===ds.id?null:ds.id)} className={"rounded-2xl overflow-hidden border transition-all hover:-translate-y-1 "+(dessert===ds.id?"border-caramellt":"border-milk/10 hover:border-caramellt/60")}>
+                      <div className="h-28 relative"><Thumb item={ds} className="absolute inset-0"/></div>
+                      <div className="p-3 bg-milk/5 text-left"><p className="font-bold text-xs">{ds.name}</p><p className="text-caramellt text-xs font-display">{fmt(ds.price)}</p></div>
+                    </button>))}
+                </div>
+                <button onClick={()=>setStep(5)} className="mt-5 text-milk/65 underline underline-offset-4 text-sm hover:text-milk">Пропустить десерт →</button>
+              </div>}
+              {step===5 && dItem && <div className="grid md:grid-cols-2 gap-8 items-center">
+                <div className="rounded-3xl bg-gradient-to-br from-cocoa to-espresso border border-milk/10 p-8 shadow-2xl">
+                  <p className="text-[11px] uppercase tracking-[.25em] text-caramellt font-bold mb-4">ваш набор</p>
+                  <p className="font-display text-3xl">{dItem.name}</p>
+                  <ul className="mt-5 space-y-2.5 text-sm text-milk/75">
+                    <li>Зёрна: <b className="text-milk">{selBean.name}</b> — {selBean.notes}</li>
+                    <li>Размер: <b className="text-milk">{size} мл</b></li>
+                    <li>Ингредиенты: <b className="text-milk">{extras.length?extras.map(id=>EXTRAS.find(e=>e.id===id).name).join(", "):"без добавок"}</b></li>
+                    <li>Десерт: <b className="text-milk">{sItem?sItem.name:"—"}</b></li>
+                  </ul>
+                  <div className="mt-6 pt-5 border-t border-milk/10 flex justify-between items-center">
+                    <span className="text-milk/65">Итого</span><span className="font-display text-3xl text-caramellt"><Price v={total}/></span>
+                  </div>
+                </div>
+                <div className="flex flex-col gap-3">
+                  <button onClick={add} className="bg-terra hover:bg-terrad text-milk font-bold py-4 rounded-full transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-terra/40">Добавить в корзину</button>
+                  <button onClick={reset} className="border border-milk/25 py-4 rounded-full font-bold hover:bg-milk/10 transition-all">Начать заново</button>
+                </div>
+              </div>}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+        {step<5 && <div className="flex justify-between items-center mt-8">
+          <button onClick={()=>setStep(s=>Math.max(0,s-1))} disabled={step===0} className="px-6 py-3 rounded-full border border-milk/25 font-bold disabled:opacity-30 hover:bg-milk/10 transition-all">Назад</button>
+          <div className="font-display text-xl text-caramellt"><Price v={total}/></div>
+          <button onClick={()=>setStep(s=>Math.min(5,s+1))} disabled={!canNext} className="px-6 py-3 rounded-full bg-amber text-espresso font-bold disabled:opacity-30 hover:bg-terra hover:text-milk transition-all">Далее</button>
+        </div>}
+      </div>
+      <AnimatePresence>{done && (
+        <motion.div className="fixed inset-0 z-[95] grid place-items-center bg-espresso/80 backdrop-blur-sm" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}>
+          <motion.div ref={doneRef} role="dialog" aria-modal="true" aria-label="Товар добавлен"
+            initial={{scale:.7,opacity:0,y:30}} animate={{scale:1,opacity:1,y:0}} transition={{type:"spring",damping:16}} className="bg-milk text-espresso rounded-3xl p-10 text-center max-w-sm mx-5 shadow-2xl ring-1 ring-espresso/10">
+            <motion.div initial={{scale:0}} animate={{scale:1}} transition={{delay:.15,type:"spring",damping:12}} className="w-20 h-20 mx-auto rounded-full bg-pistachio grid place-items-center">
+              <svg viewBox="0 0 24 24" className="w-9 h-9" fill="none" stroke="#F5EDDF" strokeWidth="3" strokeLinecap="round">
+                <motion.path d="M5 12.5l4.5 4.5L19 7.5" initial={{pathLength:0}} animate={{pathLength:1}} transition={{delay:.3,duration:.45}}/>
+              </svg>
+            </motion.div>
+            <h3 className="font-display text-2xl mt-5">Добавлено в корзину!</h3>
+            <p className="text-espresso/60 text-sm mt-2">Ваш набор собран на <b className="text-terra">{fmt(total)}</b>.</p>
+            <div className="flex flex-col gap-2.5 mt-6">
+              <button onClick={()=>{setDone(false);onOpenCart();}} className="bg-terra text-milk font-bold py-3.5 rounded-full hover:bg-terrad transition-colors">Перейти в корзину</button>
+              <button onClick={()=>{setDone(false);reset();}} className="border border-espresso/25 font-bold py-3.5 rounded-full hover:bg-cream transition-colors">Продолжить выбор</button>
+            </div>
+          </motion.div>
+        </motion.div>)}
+      </AnimatePresence>
+    </section>
+  );
+}
+
+/* ============ ИСТОРИЯ ============ */
+function HistorySection(){
+  const [i,setI] = useState(0);
+  const h = HISTORY[i];
+  return (
+    <section id="history" className="tex-paper py-24">
+      <div className="container mx-auto px-5 max-w-6xl">
+        <SectionHead over="история кофе" title="Путешествие длиной в тысячу лет" sub="Пять остановок — от легенды до культуры specialty. Нажимайте на этапы, чтобы узнать подробности."/>
+        <div className="relative mt-14">
+          <div className="hidden md:block absolute left-0 right-0 top-[22px] h-0.5 bg-espresso/15"/>
+          <motion.div className="hidden md:block absolute left-0 top-[22px] h-0.5 bg-terra origin-left" animate={{width:(i/(HISTORY.length-1)*100)+"%"}} transition={{type:"spring",damping:25}}/>
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4">
+            {HISTORY.map((s,j)=>(
+              <button key={s.place} onClick={()=>setI(j)} className="text-left group relative">
+                <motion.div animate={{scale:j===i?1.06:1}} className={"rounded-2xl p-4 border transition-colors shadow-sm "+(j===i?"bg-espresso border-espresso text-milk shadow-xl":"bg-milk border-espresso/10 hover:border-terra/50")}>
+                  <span className={"inline-block w-3.5 h-3.5 rounded-full mb-3 "+(j===i?"bg-caramellt":"bg-terra/40 group-hover:bg-terra")}/>
+                  <p className={"text-[11px] font-bold uppercase tracking-[.18em] "+(j===i?"text-caramellt":"text-terra")}>{s.year}</p>
+                  <p className="font-display text-lg mt-1 leading-tight">{s.place}</p>
+                </motion.div>
+              </button>))}
+          </div>
+        </div>
+        <AnimatePresence mode="wait">
+          <motion.div key={i} initial={{opacity:0,y:26}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-18}} transition={{duration:.4}} className="mt-10 grid md:grid-cols-[1fr_1.3fr] gap-8 bg-milk rounded-3xl overflow-hidden shadow-xl shadow-espresso/10 border border-espresso/5">
+            <div className="relative min-h-[280px] bg-cream/60">
+              <Toon v={h.toon} tint={h.tint} className="absolute inset-0"/>
+              {h.legend && <span className="absolute left-4 top-4 bg-amber text-milk text-[10px] font-extrabold uppercase tracking-[.2em] px-3 py-1.5 rounded-full">легенда</span>}
+            </div>
+            <div className="p-8 md:p-10">
+              <p className="text-terra font-extrabold uppercase tracking-[.3em] text-xs">{h.year} · {h.place}</p>
+              <h3 className="font-display text-3xl mt-3">{h.title}</h3>
+              <p className="text-espresso/65 mt-4">{h.text}</p>
+              <ul className="mt-6 space-y-2.5">
+                {h.facts.map(f=>(<li key={f} className="flex gap-3 text-sm text-espresso/70"><span className="text-terra mt-0.5">◆</span>{f}</li>))}
+              </ul>
+              <div className="flex gap-3 mt-8">
+                <button onClick={()=>setI(v=>Math.max(0,v-1))} disabled={i===0} className="px-5 py-2.5 rounded-full border border-espresso/25 font-bold text-sm disabled:opacity-30 hover:bg-espresso hover:text-milk transition-all">← Ранее</button>
+                <button onClick={()=>setI(v=>Math.min(HISTORY.length-1,v+1))} disabled={i===HISTORY.length-1} className="px-5 py-2.5 rounded-full bg-terra text-milk font-bold text-sm disabled:opacity-30 hover:bg-terrad transition-all">Далее →</button>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}
+
+/* ============ ЗЁРНА + КАРТА ============ */
+function BeansSection({onPick}){
+  const [sel,setSel] = useState(null);
+  const b = BEANS.find(x=>x.id===sel);
+  return (
+    <section id="beans" className="tex-wood py-24">
+      <div className="container mx-auto px-5 max-w-6xl">
+        <SectionHead dark over="выбери свой кофе" title="Четыре характера зерна" sub="Характеристики демонстрационные: они показывают, как происхождение влияет на вкус. Нажмите на точку на карте или на карточку — страна откроется."/>
+        <div className="grid lg:grid-cols-[1.1fr_1fr] gap-10 mt-12 items-start">
+          <Reveal className="bg-milk rounded-3xl p-4 md:p-6 shadow-2xl shadow-black/30 ring-1 ring-espresso/10">
+            <div className="relative w-full overflow-hidden rounded-2xl">
+              <img src={IMG("world-map.png")} alt="Карта мира с кофейными регионами" className="w-full h-auto block"/>
+              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M12 52 Q 50 76 88 50" stroke="#A96B50" strokeWidth=".5" strokeDasharray="1.6 1.8" fill="none" opacity=".5"/>
+              </svg>
+              {BEANS.map(x=>(
+                <button key={x.id} onClick={()=>setSel(x.id===sel?null:x.id)} aria-label={"Регион: "+x.name}
+                  className="absolute w-7 h-7 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center group"
+                  style={{left:x.pos[0]+"%",top:x.pos[1]+"%",zIndex:sel===x.id?30:10}}>
+                  {sel===x.id && <span className="absolute w-9 h-9 rounded-full bg-terra/35 animate-ping"/>}
+                  <span className={"relative block w-4 h-4 md:w-[18px] md:h-[18px] rounded-full border-2 border-white shadow-md transition-transform "+(sel===x.id?"bg-terra scale-125":"bg-amber group-hover:scale-125")}/>
+                  <AnimatePresence>
+                    {sel===x.id && (
+                      <motion.span initial={{opacity:0,scale:.7,y:4}} animate={{opacity:1,scale:1,y:0}} exit={{opacity:0,scale:.8}} transition={{type:"spring",damping:18,stiffness:300}}
+                        className={"pointer-events-none absolute whitespace-nowrap text-[10px] md:text-[11px] font-bold tracking-[.08em] text-milk bg-espresso/95 border border-milk/25 shadow-lg px-2.5 py-1 rounded-full "+SIDE[x.side]}>
+                        {x.name}
+                      </motion.span>)}
+                  </AnimatePresence>
+                </button>))}
+              <span className="absolute left-3 bottom-2 text-[10px] md:text-xs font-semibold tracking-[.18em] uppercase pointer-events-none" style={{color:"#8AA0AE"}}>кофейный пояс</span>
+            </div>
+            <p className="text-center text-[11px] text-espresso/50 mt-3 tracking-[.14em] uppercase font-semibold">Нажмите на точку, чтобы узнать страну</p>
+            <AnimatePresence mode="wait">
+              {b && (
+                <motion.div key={sel} initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} exit={{opacity:0}} className="mt-3 bg-cream rounded-2xl p-5 border border-espresso/10">
+                  <p className="font-display text-xl">{b.name}</p>
+                  <p className="text-sm text-espresso/60 mt-1">{b.story}</p>
+                </motion.div>)}
+            </AnimatePresence>
+          </Reveal>
+          <div className="grid sm:grid-cols-2 gap-4">
+            {BEANS.map(x=>(
+              <Reveal key={x.id}>
+                <button onClick={()=>setSel(x.id===sel?null:x.id)} className={"w-full text-left rounded-3xl p-5 border transition-all hover:-translate-y-1 "+(sel===x.id?"bg-milk text-espresso border-milk shadow-xl":"bg-milk/10 text-milk border-milk/15 hover:border-caramellt/60")}>
+                  <Art v="beans" tint={sel===x.id?"terra":"latte"} className="h-24 rounded-2xl mb-4"/>
+                  <p className="font-display text-xl">{x.name}</p>
+                  <p className={"text-xs mt-1 "+(sel===x.id?"text-espresso/55":"text-milk/65")}>{x.notes}</p>
+                  <div className="mt-4 space-y-2">
+                    <div className="flex items-center gap-2">
+                      <span className={"text-[10px] uppercase tracking-[.16em] w-24 "+(sel===x.id?"text-espresso/45":"text-milk/50")}>кислотность</span>
+                      <div className="flex gap-1">{[1,2,3,4,5].map(k=><span key={k} className={"w-2 h-2 rounded-full "+(k<=x.acidity?(sel===x.id?"bg-terra":"bg-caramellt"):(sel===x.id?"bg-espresso/15":"bg-milk/15"))}/>)}</div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className={"text-[10px] uppercase tracking-[.16em] w-24 "+(sel===x.id?"text-espresso/45":"text-milk/50")}>насыщенность</span>
+                      <div className="flex gap-1">{[1,2,3,4,5].map(k=><span key={k} className={"w-2 h-2 rounded-full "+(k<=x.body?(sel===x.id?"bg-terra":"bg-caramellt"):(sel===x.id?"bg-espresso/15":"bg-milk/15"))}/>)}</div>
+                    </div>
+                  </div>
+                  <p className={"text-[11px] mt-3 "+(sel===x.id?"text-terra":"text-caramellt")}>Лучше всего: {x.pair}</p>
+                </button>
+              </Reveal>))}
+          </div>
+        </div>
+        <Reveal className="mt-8 text-center">
+          <button onClick={()=>{if(sel)onPick(sel);}} disabled={!sel} className="bg-amber hover:bg-terra text-espresso hover:text-milk disabled:opacity-40 disabled:hover:bg-amber disabled:hover:text-espresso font-bold px-8 py-4 rounded-full transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/30">
+            {sel ? "Варить мой кофе на зерне «"+b.name+"» →" : "Сначала выберите точку на карте"}
+          </button>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ============ ПАРЫ ============ */
+function PairsSection({onAddLine,onToast}){
+  const [open,setOpen] = useState(null);
+  const p = open!==null ? PAIRS[open] : null;
+  const panel = useRef(null);
+  useScrollLock(open!==null);
+  useFocusTrap(panel,open!==null);
+  useEscape(open!==null,()=>setOpen(null));
+  return (
+    <section id="pairs" className="tex-linen py-24">
+      <div className="container mx-auto px-5 max-w-6xl">
+        <SectionHead over="идеальная пара" title="Кофе + десерт: готовые дуэты" sub="Демонстрационные сочетания: нажмите, чтобы рассмотреть пару и добавить её в заказ одним касанием."/>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
+          {PAIRS.map((pr,i)=>{
+            const d=findItem(pr.d), s=findItem(pr.s);
+            return (
+              <Reveal key={i} delay={i*.08}>
+                <button onClick={()=>setOpen(i)} className="w-full text-left card-tex rounded-3xl overflow-hidden border border-espresso/10 shadow-sm hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-espresso/15 transition-all group">
+                  <div className="grid grid-cols-2 h-44">
+                    <div className="relative overflow-hidden"><Thumb item={d} className="absolute inset-0 group-hover:scale-105 transition-transform duration-700"/></div>
+                    <div className="relative overflow-hidden border-l-2 border-dashed border-espresso/15"><Thumb item={s} className="absolute inset-0 group-hover:scale-105 transition-transform duration-700"/></div>
+                  </div>
+                  <div className="p-5">
+                    <p className="font-display text-lg leading-snug">{d.name} + {s.name}</p>
+                    <p className="text-terra font-display mt-2">{fmt(d.price+s.price)}</p>
+                  </div>
+                </button>
+              </Reveal>);
+          })}
+        </div>
+      </div>
+      <AnimatePresence>
+        {p && (()=>{
+          const d=findItem(p.d), s=findItem(p.s);
+          return (
+            <motion.div className="fixed inset-0 z-[90] grid place-items-center p-5" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}>
+              <div className="absolute inset-0 bg-espresso/70 backdrop-blur-sm" onClick={()=>setOpen(null)}/>
+              <motion.div ref={panel} role="dialog" aria-modal="true" aria-label={d.name+" и "+s.name}
+                initial={{scale:.9,y:30,opacity:0}} animate={{scale:1,y:0,opacity:1}} exit={{scale:.95,opacity:0}} className="relative bg-milk rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl ring-1 ring-espresso/10">
+                <div className="grid grid-cols-2 h-52">
+                  <div className="relative"><Thumb item={d} className="absolute inset-0"/></div>
+                  <div className="relative"><Thumb item={s} className="absolute inset-0"/></div>
+                </div>
+                <div className="p-7">
+                  <h3 className="font-display text-2xl">{d.name} + {s.name}</h3>
+                  <p className="text-espresso/60 text-sm mt-2">{p.why}</p>
+                  <div className="flex justify-between items-center mt-5 pt-5 border-t border-espresso/10">
+                    <span className="text-espresso/55 text-sm">Стоимость пары</span>
+                    <span className="font-display text-2xl text-terra">{fmt(d.price+s.price)}</span>
+                  </div>
+                  <div className="flex gap-3 mt-6">
+                    <button onClick={()=>{onAddLine({kind:"combo",ref:"pair"+open,name:d.name+" + "+s.name,item:d,unit:d.price+s.price,qty:1,params:{note:"Идеальная пара"}});onToast("Пара добавлена в корзину");setOpen(null);}} className="flex-1 bg-terra hover:bg-terrad text-milk font-bold py-3.5 rounded-full transition-all">Выбрать это сочетание</button>
+                    <button onClick={()=>setOpen(null)} className="px-5 rounded-full border border-espresso/25 font-bold hover:bg-cream transition-all">Закрыть</button>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>);
+        })()}
+      </AnimatePresence>
+    </section>
+  );
+}
+
+/* ============ МЕНЮ ============ */
+function MenuSection({onOpenItem,onQuickAdd}){
+  const [cat,setCat] = useState("coffee");
+  return (
+    <section id="menu" className="tex-cream py-24">
+      <div className="container mx-auto px-5 max-w-6xl">
+        <SectionHead over="меню" title="Интерактивное меню" sub="Нажмите на позицию, чтобы настроить размер, зерно и добавки — цена пересчитается сразу. Кнопка «+» добавляет базовую версию в один клик. Цены демонстрационные."/>
+        <div className="flex gap-2 mt-10 overflow-x-auto soft-bar pb-1">
+          {Object.entries(MENU).map(([k,v])=>(
+            <button key={k} onClick={()=>setCat(k)} className={"flex-none px-6 py-3 rounded-full font-bold text-sm transition-all shadow-sm "+(cat===k?"bg-espresso text-milk shadow-lg":"card-tex hover:bg-cream text-espresso/70")}>{v.label}</button>))}
+        </div>
+        <AnimatePresence mode="wait">
+          <motion.div key={cat} initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-14}} transition={{duration:.35}} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
+            {MENU[cat].items.map((it,i)=>(
+              <motion.div key={it.id} initial={{opacity:0,scale:.96}} animate={{opacity:1,scale:1}} whileHover={{y:-6}} transition={{delay:i*.05,type:"spring",damping:20,stiffness:260}}
+                className="relative card-tex rounded-3xl overflow-hidden border border-espresso/10 shadow-sm hover:shadow-2xl hover:shadow-espresso/15 group">
+                <button onClick={()=>onOpenItem(it)} className="block w-full text-left" aria-label={"Настроить: "+it.name}>
+                  <div className="relative h-48 overflow-hidden">
+                    <Thumb item={it} className="absolute inset-0 group-hover:scale-[1.06] transition-transform duration-700"/>
+                    <span className="absolute right-4 top-4 bg-milk/95 backdrop-blur px-3.5 py-1.5 rounded-full font-display text-terra text-sm shadow-sm">{fmt(it.price)}</span>
+                  </div>
+                  <div className="p-5 pr-16">
+                    <p className="font-display text-xl">{it.name}</p>
+                    <p className="text-espresso/55 text-sm mt-1.5 leading-snug">{it.desc}</p>
+                    <p className="text-terra text-xs font-extrabold uppercase tracking-[.18em] mt-3 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">Настроить →</p>
+                  </div>
+                </button>
+                <button onClick={()=>onQuickAdd(it)} aria-label={"Быстро добавить: "+it.name} title="Добавить в корзину"
+                  className="absolute right-4 bottom-4 z-10 w-11 h-11 rounded-full bg-espresso text-milk text-xl font-bold grid place-items-center shadow-lg shadow-espresso/25 hover:bg-terra hover:scale-110 active:scale-95 transition-all">+</button>
+              </motion.div>))}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}
+
+/* ============ ГАЛЕРЕЯ ============ */
+function GallerySection(){
+  const [lb,setLb] = useState(null);
+  const box = useRef(null);
+  useScrollLock(lb!==null);
+  useFocusTrap(box,lb!==null);
+  useEffect(()=>{
+    const k = e=>{
+      if(lb===null)return;
+      if(e.key==="Escape")setLb(null);
+      if(e.key==="ArrowRight")setLb(v=>(v+1)%GALLERY.length);
+      if(e.key==="ArrowLeft")setLb(v=>(v-1+GALLERY.length)%GALLERY.length);
+    };
+    window.addEventListener("keydown",k);
+    return()=>window.removeEventListener("keydown",k);
+  },[lb]);
+  return (
+    <section id="gallery" className="tex-coffee py-24 relative overflow-hidden">
+      <span aria-hidden="true" className="pointer-events-none select-none absolute left-1/2 -translate-x-1/2 -bottom-10 font-display leading-none text-[20vw]" style={{color:"rgba(233,223,208,.05)"}}>Rozerin</span>
+      <div className="container mx-auto px-5 max-w-6xl relative">
+        <Reveal className="max-w-2xl">
+          <p className="text-caramellt font-extrabold uppercase tracking-[.35em] text-xs mb-3">галерея</p>
+          <h2 className="font-display text-4xl md:text-5xl text-milk">Атмосфера Rozerin</h2>
+          <p className="text-milk/60 mt-4">Настоящие снимки кофейни: интерьер, свет, напитки и десерты. Нажмите, чтобы открыть полноэкранный просмотр.</p>
+        </Reveal>
+        <div className="grid md:grid-cols-5 auto-rows-[180px] gap-4 mt-12">
+          {GALLERY.map((g,i)=>(
+            <Reveal key={g.cap} delay={(i%4)*.06} className={g.span+" relative"}>
+              <button onClick={()=>setLb(i)} className="w-full h-full rounded-2xl overflow-hidden group relative block shadow-lg shadow-black/20">
+                <img src={g.src} alt={g.cap} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/>
+                <span className="absolute inset-x-0 bottom-0 p-4 text-left text-milk text-sm font-semibold bg-gradient-to-t from-espresso/85 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">{g.cap}</span>
+              </button>
+            </Reveal>))}
+        </div>
+      </div>
+      <AnimatePresence>{lb!==null && (
+        <motion.div ref={box} role="dialog" aria-modal="true" aria-label="Просмотр фотографии"
+          className="fixed inset-0 z-[95] bg-espresso/95 backdrop-blur flex items-center justify-center p-5" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={()=>setLb(null)}>
+          <motion.img key={lb} src={GALLERY[lb].src} alt={GALLERY[lb].cap} initial={{scale:.94,opacity:0}} animate={{scale:1,opacity:1}} transition={{duration:.3}} className="max-h-[82vh] max-w-full rounded-2xl shadow-2xl" onClick={e=>e.stopPropagation()}/>
+          <button onClick={e=>{e.stopPropagation();setLb(v=>(v-1+GALLERY.length)%GALLERY.length);}} aria-label="Предыдущее фото" className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full border border-milk/30 text-milk text-2xl hover:bg-terra hover:border-terra transition-colors">‹</button>
+          <button onClick={e=>{e.stopPropagation();setLb(v=>(v+1)%GALLERY.length);}} aria-label="Следующее фото" className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full border border-milk/30 text-milk text-2xl hover:bg-terra hover:border-terra transition-colors">›</button>
+          <button onClick={()=>setLb(null)} aria-label="Закрыть" className="absolute top-6 right-6 w-12 h-12 rounded-full border border-milk/30 text-milk text-2xl hover:bg-terra hover:border-terra transition-colors">×</button>
+          <p className="absolute bottom-6 left-1/2 -translate-x-1/2 text-milk/75 text-sm tracking-[.2em] text-center px-4">{lb+1} / {GALLERY.length} · {GALLERY[lb].cap}</p>
+        </motion.div>)}
+      </AnimatePresence>
+    </section>
+  );
+}
+
+/* ============ О КОФЕЙНЕ + ПАСХАЛКА ============ */
+function AboutSection(){
+  const [burst,setBurst] = useState(0);
+  const timer = useRef(null);
+  const fire = () => {
+    setBurst(b=>b+1);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(()=>setBurst(0),1400);
+  };
+  useEffect(()=>()=>clearTimeout(timer.current),[]);
+  return (
+    <section id="about" className="tex-plaster py-24 relative overflow-hidden">
+      <span aria-hidden="true" className="pointer-events-none select-none absolute -right-8 top-4 font-display leading-none text-[16rem] md:text-[22rem]" style={{color:"rgba(43,33,29,.05)"}}>RÓ</span>
+      <div className="container mx-auto px-5 max-w-6xl grid md:grid-cols-2 gap-12 items-center relative">
+        <Reveal className="relative">
+          <img src={IMG("about-1.jpg")} alt="Интерьер кофейни Rozerin: кресла, ковёр и панорамные окна" loading="lazy" className="rounded-3xl shadow-2xl shadow-espresso/20 w-full object-cover aspect-[4/3]"/>
+          <img src={IMG("about-2.jpg")} alt="Столик с капучино и десертом" loading="lazy" className="hidden md:block absolute -bottom-10 -right-6 w-52 rounded-2xl border-8 border-milk shadow-xl aspect-square object-cover"/>
+        </Reveal>
+        <Reveal delay={.1}>
+          <p className="text-terra font-extrabold uppercase tracking-[.35em] text-xs mb-3">о кофейне</p>
+          <h2 className="font-display text-4xl md:text-5xl">Место, где можно замедлиться</h2>
+          <div className="h-px bg-espresso/15 my-6 max-w-[120px]"/>
+          <p className="text-espresso/65 text-lg leading-relaxed">Rozerin — это место, где можно замедлиться, насладиться любимым кофе и провести время в приятной атмосфере. Мы верим, что хорошие моменты начинаются с маленьких вещей.</p>
+          <div className="relative inline-block mt-6">
+            <button onClick={fire} aria-label="Пасхалка: ты прекрасна"
+              className="font-hand text-terra text-3xl hover:scale-105 active:scale-95 transition-transform"
+              style={{textShadow:burst?"0 0 26px rgba(169,107,80,.75)":"0 0 18px rgba(169,107,80,.35)"}}>Ты прекрасна ♥</button>
+            <AnimatePresence>
+              {burst>0 && (
+                <span key={burst} className="pointer-events-none absolute inset-0">
+                  {[0,1,2,3,4,5,6].map(k=>(
+                    <motion.span key={k} initial={{opacity:0,y:0,x:0,scale:.4}}
+                      animate={{opacity:[0,1,0],y:-70-k*9,x:(k-3)*22,scale:1,rotate:(k-3)*12}}
+                      transition={{duration:1.2,delay:k*.05,ease:"easeOut"}}
+                      className="absolute left-1/2 top-0 text-terra text-lg">♥</motion.span>))}
+                </span>)}
+            </AnimatePresence>
+          </div>
+          <p className="text-espresso/40 text-[11px] uppercase tracking-[.2em] mt-2">нажмите на надпись</p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ============ КЕЙС ============ */
+function CaseSection(){
+  return (
+    <section id="case" className="tex-paper py-24 relative overflow-hidden">
+      <div className="container mx-auto px-5 max-w-6xl">
+        <SectionHead over="проект" title="Как устроен этот сайт" sub="Демонстрационная работа веб-дизайнера: арт-дирекшн, интерфейс и фронтенд в одном файле. Меню, цены и сорта — демонстрационные."/>
+        <div className="flex flex-wrap gap-2 mt-8">
+          {["React 18","Tailwind CSS","Framer Motion","SVG-иллюстрации","localStorage","без бэкенда"].map(t=>(
+            <span key={t} className="px-4 py-2 rounded-full bg-milk border border-espresso/10 text-xs font-bold uppercase tracking-[.14em] text-espresso/70 shadow-sm">{t}</span>))}
+        </div>
+        <div className="grid md:grid-cols-3 gap-5 mt-10">
+          {CASE_CARDS.map((c,i)=>(
+            <Reveal key={c.t} delay={i*.08}>
+              <div className="card-tex rounded-3xl p-6 border border-espresso/10 shadow-sm h-full">
+                <Toon v={c.toon} tint={c.tint} className="h-28 rounded-2xl mb-5"/>
+                <h3 className="font-display text-2xl">{c.t}</h3>
+                <p className="text-espresso/60 text-sm mt-2 leading-relaxed">{c.d}</p>
+              </div>
+            </Reveal>))}
+        </div>
+        <Reveal className="mt-10 bg-milk rounded-3xl p-8 md:p-10 border border-espresso/10 shadow-xl shadow-espresso/10">
+          <div className="grid md:grid-cols-[1.2fr_1fr] gap-8">
+            <div>
+              <p className="text-terra font-extrabold uppercase tracking-[.3em] text-xs">что внутри</p>
+              <ul className="mt-5 grid sm:grid-cols-2 gap-x-6 gap-y-3">
+                {CASE_FEATURES.map(f=>(<li key={f} className="flex gap-3 text-sm text-espresso/70"><span className="text-pistachio font-bold mt-.5">✓</span>{f}</li>))}
+              </ul>
+            </div>
+            <div className="grid grid-cols-2 gap-4 content-start">
+              {[["19","позиций меню"],["4","региона зерна"],["6","шагов конструктора"],["10","фото в галерее"]].map(([n,l])=>(
+                <div key={l} className="bg-cream rounded-2xl p-5 border border-espresso/10 text-center">
+                  <p className="font-display text-4xl text-terra">{n}</p>
+                  <p className="text-[11px] uppercase tracking-[.16em] text-espresso/55 mt-1">{l}</p>
+                </div>))}
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ============ APP ============ */
+const CART_KEY = "rozerin-cart-v1";
+function loadCart(){
+  try{
+    const raw = localStorage.getItem(CART_KEY);
+    if(!raw) return [];
+    const arr = JSON.parse(raw);
+    if(!Array.isArray(arr)) return [];
+    return arr.filter(l=>l && typeof l.unit==="number" && typeof l.qty==="number" && l.name);
+  }catch(e){return [];}
+}
+function App(){
+  const [loading,setLoading] = useState(true);
+  const [cart,setCart] = useState(loadCart);
+  const [cartOpen,setCartOpen] = useState(false);
+  const [modal,setModal] = useState(null);
+  const [toast,setToast] = useState(null);
+  const [preBean,setPreBean] = useState(null);
+  const [menuOpen,setMenuOpen] = useState(false);
+  const [active,setActive] = useState("menu");
+  const toastTimer = useRef(null);
+  const heroRef = useRef(null);
+  const mobileRef = useRef(null);
+  const {scrollYProgress} = useScroll();
+  const progress = useSpring(scrollYProgress,{stiffness:120,damping:30,restDelta:.001});
+  const {scrollYProgress:heroP} = useScroll({target:heroRef,offset:["start start","end start"]});
+  const heroY = useTransform(heroP,[0,1],["0%","16%"]);
+  const heroFade = useTransform(heroP,[0,1],[1,.35]);
+
+  useScrollLock(loading || !!modal || cartOpen || menuOpen);
+  useFocusTrap(mobileRef,menuOpen);
+
+  useEffect(()=>{const t=setTimeout(()=>setLoading(false),1250);return()=>clearTimeout(t);},[]);
+  useEffect(()=>{
+    try{localStorage.setItem(CART_KEY,JSON.stringify(cart));}catch(e){}
+  },[cart]);
+  useEffect(()=>{
+    const ids = NAV.map(n=>n[0]).concat(["about"]);
+    const els = ids.map(id=>document.getElementById(id)).filter(Boolean);
+    const io = new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setActive(e.target.id);});},{rootMargin:"-45% 0px -50% 0px",threshold:0});
+    els.forEach(el=>io.observe(el));
+    return ()=>io.disconnect();
+  },[loading]);
+  useEffect(()=>{
+    const k=e=>{
+      if(e.key!=="Escape")return;
+      if(modal)setModal(null);
+      else if(cartOpen)setCartOpen(false);
+      else if(menuOpen)setMenuOpen(false);
+    };
+    window.addEventListener("keydown",k);
+    return ()=>window.removeEventListener("keydown",k);
+  },[modal,cartOpen,menuOpen]);
+  useEffect(()=>()=>clearTimeout(toastTimer.current),[]);
+
+  const count = cart.reduce((a,l)=>a+l.qty,0);
+  const notify = m => {
+    clearTimeout(toastTimer.current);
+    setToast(m);
+    toastTimer.current = setTimeout(()=>setToast(null),2400);
+  };
+  const addLine = l => {setCart(p=>[...p,Object.assign({},l,{key:Date.now()+Math.random()})]);notify("Добавлено в корзину");};
+  const quickAdd = it => {
+    const drink = isDrinkCat(it.cat), beanable = hasBeanCat(it.cat);
+    addLine({kind:"item",ref:it.id,name:it.name,item:it,unit:it.price,qty:1,params:{size:drink?250:null,bean:beanable?"bra":null,extras:[]}});
+  };
+  const updateLine = (l,i) => {setCart(p=>p.map((x,j)=>j===i?Object.assign({},l,{key:x.key}):x));setModal(null);notify("Изменения сохранены");};
+  const editLine = (l,i) => {setCartOpen(false);setModal({item:l.item,edit:{line:l,index:i}});};
+  const pickBean = id => {setPreBean(id);document.getElementById("builder").scrollIntoView({behavior:"smooth"});};
+  const clearCart = () => {setCart([]);notify("Корзина очищена");};
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="overflow-x-clip">
+        <PaperDefs/>
+        <div aria-hidden="true" className="fixed inset-0 z-[45] pointer-events-none opacity-[.06]" style={{backgroundImage:"var(--grain)",mixBlendMode:"overlay"}}/>
+        <WatermarkStamp/>
+        <BackToTop/>
+
+        <header className="fixed top-0 inset-x-0 z-[70] bg-espresso/45 backdrop-blur-md border-b border-milk/10">
+          <div className="container mx-auto px-5 max-w-7xl flex items-center justify-between h-16 md:h-20">
+            <a href="#top" className="font-display text-milk text-xl tracking-[.14em]">RÓZERIN</a>
+            <nav className="hidden lg:flex gap-4 xl:gap-6" aria-label="Основное меню">
+              {NAV.map(([id,l])=>(
+                <a key={id} href={"#"+id} className={"relative text-[13px] font-semibold tracking-wide transition-colors "+(active===id?"text-caramellt":"text-milk/80 hover:text-caramellt")}>
+                  {l}
+                  {active===id && <motion.span layoutId="navdot" className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-caramellt rounded-full"/>}
+                </a>))}
+            </nav>
+            <div className="flex items-center gap-3">
+              <button onClick={()=>setCartOpen(true)} className="relative flex items-center gap-2 bg-milk/10 hover:bg-terra transition-colors text-milk px-4 py-2.5 rounded-full text-sm font-bold" aria-label="Открыть корзину">
+                <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 7h12l-1.5 12h-9z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+                <span className="hidden sm:inline">Корзина</span>
+                <AnimatePresence>{count>0 && (<motion.span key={count} initial={{scale:0}} animate={{scale:1}} exit={{scale:0}} className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-amber text-espresso text-[11px] font-extrabold grid place-items-center">{count}</motion.span>)}</AnimatePresence>
+              </button>
+              <button onClick={()=>setMenuOpen(true)} className="lg:hidden w-10 h-10 grid place-items-center rounded-full bg-milk/10 text-milk" aria-label="Открыть меню">
+                <svg viewBox="0 0 24 24" className="w-5 h-5" stroke="currentColor" strokeWidth="2" fill="none"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+              </button>
+            </div>
+          </div>
+          <motion.div style={{scaleX:progress}} className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-terra via-caramellt to-latte"/>
+        </header>
+
+        <AnimatePresence>{menuOpen && (
+          <motion.div ref={mobileRef} role="dialog" aria-modal="true" aria-label="Меню"
+            className="fixed inset-0 z-[75] tex-coffee flex flex-col items-center justify-center gap-5 lg:hidden" initial={{opacity:0,y:-20}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-20}}>
+            <button onClick={()=>setMenuOpen(false)} className="absolute top-5 right-5 w-11 h-11 rounded-full bg-milk/10 text-milk text-2xl" aria-label="Закрыть меню">×</button>
+            {NAV.map(([id,l],i)=>(
+              <motion.a key={id} href={"#"+id} onClick={()=>setMenuOpen(false)} initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:i*.05}}
+                className={"font-display text-3xl "+(active===id?"text-caramellt":"text-milk")}>{l}</motion.a>))}
+          </motion.div>)}
+        </AnimatePresence>
+
+        <section id="top" ref={heroRef} className="relative min-h-screen flex items-end overflow-hidden">
+          <motion.div style={{y:heroY}} className="absolute inset-0 -bottom-16">
+            <motion.img src={IMG("hero.jpg")} alt="Вечерний фасад кофейни Rozerin с подсвеченной вывеской" className="w-full h-full object-cover" initial={{scale:1.15}} animate={{scale:1}} transition={{duration:2.2,ease:"easeOut"}}/>
+          </motion.div>
+          <div className="absolute inset-0 bg-gradient-to-b from-espresso/65 via-espresso/20 to-espresso/90"/>
+          <motion.div style={{opacity:heroFade}} className="container mx-auto px-5 max-w-7xl relative pb-24 md:pb-32 pt-40">
+            <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:1.35}} className="flex items-center gap-4 text-milk/65 text-[10px] md:text-[11px] tracking-[.35em] uppercase mb-5">
+              <span className="h-px w-10 bg-milk/40"/>зерно · обжарка · заваривание<span className="h-px w-10 bg-milk/40"/>
+            </motion.div>
+            <h1 className="font-display text-milk text-[11vw] md:text-7xl lg:text-8xl leading-[1.04]">
+              {"Твой момент. Твой кофе. Твой Rozerin.".split(" ").map((w,i)=>(
+                <motion.span key={i} initial={{opacity:0,y:44}} animate={{opacity:1,y:0}} transition={{delay:1.45+i*.09,duration:.7,ease:[.22,.61,.36,1]}} className="inline-block mr-[.28em]">{w}</motion.span>))}
+            </h1>
+            <motion.p initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:2.1}} className="text-milk/85 text-lg md:text-xl mt-6 max-w-xl">Место, где каждый день начинается с хорошего кофе.</motion.p>
+            <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:2.25}} className="flex flex-wrap gap-4 mt-9">
+              <a href="#menu" className="bg-terra hover:bg-terrad text-milk font-bold px-8 py-4 rounded-full transition-all hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-terra/40">Открыть меню</a>
+              <a href="#history" className="border border-milk/40 text-milk font-bold px-8 py-4 rounded-full hover:bg-milk/10 transition-all hover:-translate-y-0.5">История кофе</a>
+            </motion.div>
+          </motion.div>
+          <motion.a href="#menu" aria-label="Вниз" className="absolute bottom-6 left-1/2 -translate-x-1/2 text-milk/70 text-2xl" animate={{y:[0,10,0]}} transition={{repeat:Infinity,duration:2}}>↓</motion.a>
+        </section>
+
+        <MenuSection onOpenItem={it=>setModal({item:it})} onQuickAdd={quickAdd}/>
+        <HistorySection/>
+        <BeansSection onPick={pickBean}/>
+        <Builder preBean={preBean} onAddLine={addLine} onOpenCart={()=>setCartOpen(true)}/>
+        <PairsSection onAddLine={addLine} onToast={notify}/>
+        <AboutSection/>
+        <GallerySection/>
+
+        <section id="contacts" className="tex-plaster py-24">
+          <div className="container mx-auto px-5 max-w-6xl">
+            <SectionHead over="контакты" title="Приходите в гости"/>
+            <div className="grid lg:grid-cols-[.9fr_1.1fr] gap-8 mt-12">
+              <Reveal className="card-tex rounded-3xl p-8 md:p-10 border border-espresso/10 shadow-xl shadow-espresso/10 flex flex-col gap-7">
+                <div><p className="text-[11px] uppercase tracking-[.25em] text-terra font-extrabold mb-2">Адрес</p><p className="text-lg">г. Краснодар, ул. имени Ивана Беличенко, 92, корп. 2, этаж 1</p></div>
+                <div><p className="text-[11px] uppercase tracking-[.25em] text-terra font-extrabold mb-2">Телефон</p><a href="tel:+79147272440" className="font-display text-3xl text-espresso hover:text-terra transition-colors border-b border-espresso/20 hover:border-terra">+7 (914) 727-24-40</a></div>
+                <div><p className="text-[11px] uppercase tracking-[.25em] text-terra font-extrabold mb-2">График</p>
+                  <p className="text-espresso/70">Понедельник — пятница: <b className="text-espresso">07:30–22:00</b><br/>Суббота — воскресенье: <b className="text-espresso">08:00–22:00</b></p></div>
+                <a target="_blank" rel="noopener" href="https://yandex.ru/maps/?rtext=~%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%98%D0%BC%D0%B5%D0%BD%D0%B8%20%D0%98%D0%B2%D0%B0%D0%BD%D0%B0%20%D0%91%D0%B5%D0%BB%D0%B8%D1%87%D0%B5%D0%BD%D0%BA%D0%BE%2C%2092%D0%BA2&rtt=auto" className="mt-auto bg-espresso hover:bg-cocoa text-milk text-center font-bold py-4 rounded-full transition-all hover:-translate-y-0.5 hover:shadow-xl">Построить маршрут</a>
+              </Reveal>
+              <Reveal delay={.1} className="rounded-3xl overflow-hidden min-h-[380px] border border-espresso/15 shadow-xl shadow-espresso/10 relative">
+                <iframe title="Карта: Rozerin, Краснодар, ул. Ивана Беличенко, 92к2" src="https://yandex.ru/map-widget/v1/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%98%D0%BC%D0%B5%D0%BD%D0%B8%20%D0%98%D0%B2%D0%B0%D0%BD%D0%B0%20%D0%91%D0%B5%D0%BB%D0%B8%D1%87%D0%B5%D0%BD%D0%BA%D0%BE%2C%2092%D0%BA2&z=17" className="absolute inset-0 w-full h-full border-0" loading="lazy" allowFullScreen/>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        <CaseSection/>
+
+        <footer className="tex-graphite text-milk/70 py-12">
+          <div className="container mx-auto px-5 max-w-6xl flex flex-col md:flex-row gap-6 items-center justify-between">
+            <p className="font-display text-milk text-xl tracking-[.14em]">RÓZERIN</p>
+            <p className="text-sm text-center md:text-left">Краснодар, ул. Ивана Беличенко, 92 к2 · <a href="tel:+79147272440" className="hover:text-caramellt transition-colors">+7 (914) 727-24-40</a></p>
+            <a href="#top" className="w-11 h-11 rounded-full border border-milk/25 grid place-items-center hover:bg-terra hover:border-terra transition-all" aria-label="Наверх">↑</a>
+          </div>
+          <p className="text-center text-xs text-milk/40 mt-8">Демонстрационный проект веб-дизайна · меню и цены не являются публичной офертой</p>
+        </footer>
+
+        <AnimatePresence>{modal && <ProductModal state={modal} onClose={()=>setModal(null)} onAdd={l=>{addLine(l);setModal(null);}} onUpdate={l=>updateLine(l,modal.edit.index)}/>}</AnimatePresence>
+        <CartDrawer open={cartOpen} onClose={()=>setCartOpen(false)} cart={cart} setCart={setCart} onEdit={editLine} onToast={notify} onClear={clearCart}/>
+        <AnimatePresence>{toast && (
+          <motion.div initial={{opacity:0,y:24,scale:.95}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:10}}
+            className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[99] bg-espresso text-milk px-6 py-3.5 rounded-full shadow-2xl text-sm font-bold flex items-center gap-2.5 max-w-[90vw]">
+            <span className="w-2 h-2 rounded-full bg-caramellt animate-pulse flex-none"/>{toast}
+          </motion.div>)}
+        </AnimatePresence>
+        <AnimatePresence>{loading && <Preloader/>}</AnimatePresence>
+      </div>
+    </MotionConfig>
+  );
+}
+
+createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
